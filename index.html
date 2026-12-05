@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Plankton Heist: Pencurian Resep Rahasia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-wrapper">
+    <canvas id="gameCanvas" width="1024" height="680"></canvas>
+
+    <!-- HUD Ramping & Terpisah -->
+    <div id="hud">
+        <!-- Kiri Atas: Level & Misi Ringkas -->
+        <div class="hud-left">
+            <div class="hud-pill level-pill">
+                <span class="dot"></span>
+                <span id="level-title">LVL 1</span>
+            </div>
+            <div class="hud-pill mission-pill" id="mission-status">
+                🔑 Ambil Kunci Kantor
+            </div>
+        </div>
+
+        <!-- Kanan Atas: Item, Timer/Skor, Stamina & Suara -->
+        <div class="hud-right">
+            <div class="hud-pill items-pill">
+                <span class="chip" id="badge-key" title="Kunci Kantor">🔑 ✕</span>
+                <span class="chip" id="badge-recipe" title="Resep Rahasia">📜 ✕</span>
+                <span class="chip chum-chip" id="badge-chum" title="Umpan Chum (E / Spasi)">🥫 3</span>
+            </div>
+
+            <div class="hud-pill stats-pill">
+                <span>⏱️ <b id="timer-display">00:00</b></span>
+                <span class="divider">|</span>
+                <span>🏆 <b id="score-display">0</b></span>
+                <span class="best-tag">BEST <b id="highscore-display">0</b></span>
+            </div>
+
+            <div class="hud-pill stamina-pill" title="Tahan SHIFT untuk Lari">
+                <span class="stamina-label">⚡</span>
+                <div class="stamina-bar-bg">
+                    <div id="stamina-fill"></div>
+                </div>
+            </div>
+
+            <button id="sound-btn" title="Suara On/Off">🔊</button>
+        </div>
+    </div>
+
+    <div id="powerup-indicator"></div>
+    <div id="toast">Pesan Status</div>
+
+    <!-- Start Screen dengan Pilihan Level -->
+    <div id="start-screen" class="overlay-screen">
+        <div class="hero-badge">BIKINI BOTTOM STEALTH</div>
+        <h1>PLANKTON HEIST</h1>
+        <p class="subtitle">
+            Pilih level penyusupan ke <b>Krusty Krab</b>, ambil kunci, curi <b>Resep Rahasia</b>, dan kabur tanpa tertangkap!
+        </p>
+
+        <div class="level-selector" id="level-selector">
+            <button class="level-card selected" data-level="0">
+                <span class="lvl-num">LEVEL 1</span>
+                <span class="lvl-name">Ruang Makan</span>
+                <span class="lvl-diff easy">Mudah</span>
+            </button>
+            <button class="level-card" data-level="1">
+                <span class="lvl-num">LEVEL 2</span>
+                <span class="lvl-name">Dapur &amp; Gudang</span>
+                <span class="lvl-diff medium">Sedang</span>
+            </button>
+            <button class="level-card" data-level="2">
+                <span class="lvl-num">LEVEL 3</span>
+                <span class="lvl-name">Penjagaan Sandy</span>
+                <span class="lvl-diff hard">Sulit</span>
+            </button>
+            <button class="level-card" data-level="3">
+                <span class="lvl-num">LEVEL 4</span>
+                <span class="lvl-name">Brankas Bawah Laut</span>
+                <span class="lvl-diff extreme">Ekstrem</span>
+            </button>
+        </div>
+
+        <div class="controls-grid">
+            <div class="control-item"><span class="ctrl-icon">🕹️</span> <b>WASD / Panah:</b> Gerak</div>
+            <div class="control-item"><span class="ctrl-icon">⚡</span> <b>SHIFT:</b> Lari (Berisik)</div>
+            <div class="control-item"><span class="ctrl-icon">🥫</span> <b>E / Spasi:</b> Umpan Chum</div>
+            <div class="control-item"><span class="ctrl-icon">🛢️</span> <b>Tong / Tanaman:</b> Sembunyi</div>
+        </div>
+
+        <button class="btn-primary" id="start-btn">MULAI LEVEL 1</button>
+    </div>
+
+    <!-- Game Over / Win Screen -->
+    <div id="end-screen" class="overlay-screen hidden">
+        <div class="hero-badge" id="end-badge">MISI BERAKHIR</div>
+        <h1 id="end-title">TERTANGKAP!</h1>
+        <p class="subtitle" id="end-desc">Tuan Krabs memergokimu dan melemparmu kembali ke Chum Bucket!</p>
+        <div class="end-actions">
+            <button class="btn-primary" id="restart-btn">COBA LAGI</button>
+            <button class="btn-secondary" id="menu-btn">PILIH LEVEL</button>
+        </div>
+    </div>
+
+    <!-- Mobile Controls -->
+    <div id="mobile-controls">
+        <div id="joystick-zone">
+            <div id="joystick-knob"></div>
+        </div>
+        <div class="action-buttons">
+            <button class="touch-btn" id="btn-chum">🥫<br>UMPAN</button>
+            <button class="touch-btn" id="btn-sprint" style="background: rgba(6, 214, 160, 0.9);">⚡<br>LARI</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
