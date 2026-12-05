@@ -1,0 +1,189 @@
+const canvas = document.getElementById('jellyCanvas');
+const ctx = canvas.getContext('2d');
+const scoreEl = document.getElementById('score');
+const timerEl = document.getElementById('timer');
+const charNameEl = document.getElementById('char-name');
+const startOverlay = document.getElementById('start-overlay');
+const startGameBtn = document.getElementById('start-game-btn');
+
+// Ambil karakter dari localStorage
+const karakter = localStorage.getItem('karakterAktif') || 'spongebob';
+charNameEl.innerText = karakter.toUpperCase();
+
+const warnaKarakter = {
+    spongebob: '#e5ff00',
+    patrick: '#ff758f',
+    sandy: '#d4a373',
+    squidward: '#48cae4',
+    krabs: '#e63946'
+};
+
+let player = {
+    x: 425,
+    y: 240,
+    size: 45,
+    speed: karakter === 'sandy' ? 7 : 5,
+    color: warnaKarakter[karakter] || '#ffea00'
+};
+
+let score = 0;
+let timeLeft = 60;
+let gameStarted = false;
+let keys = {};
+let jellyfishes = [];
+let particles = [];
+
+// Buat ubur-ubur awal
+for (let i = 0; i < 8; i++) {
+    spawnJellyfish();
+}
+
+function spawnJellyfish() {
+    const isRare = Math.random() < 0.25; 
+    jellyfishes.push({
+        x: Math.random() * (canvas.width - 60) + 30,
+        y: Math.random() * (canvas.height - 60) + 30,
+        vx: (Math.random() - 0.5) * 5,
+        vy: (Math.random() - 0.5) * 5,
+        radius: 18,
+        color: isRare ? '#00f5d4' : '#f72585',
+        points: isRare ? 30 : 10,
+        pulse: Math.random() * Math.PI
+    });
+}
+
+// Kontrol Keyboard
+window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
+window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+
+// Tombol Mulai diklik
+startGameBtn.addEventListener('click', () => {
+    startOverlay.style.display = 'none';
+    gameStarted = true;
+    
+    // Mulai Timer Mundur
+    const countdown = setInterval(() => {
+        if (!gameStarted) return;
+        timeLeft--;
+        timerEl.innerText = timeLeft;
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            gameStarted = false;
+            alert(`Waktu Habis! Skor akhir (${karakter.toUpperCase()}): ${score}`);
+            location.reload();
+        }
+    }, 1000);
+    
+    gameLoop();
+});
+
+function update() {
+    if (!gameStarted) return;
+
+    // Gerak Pemain (WASD / Panah)
+    if ((keys['w'] || keys['arrowup']) && player.y > 10) player.y -= player.speed;
+    if ((keys['s'] || keys['arrowdown']) && player.y < canvas.height - player.size - 10) player.y += player.speed;
+    if ((keys['a'] || keys['arrowleft']) && player.x > 10) player.x -= player.speed;
+    if ((keys['d'] || keys['arrowright']) && player.x < canvas.width - player.size - 10) player.x += player.speed;
+
+    // Gerak Ubur-ubur & Cek Tabrakan
+    jellyfishes.forEach((jelly, index) => {
+        jelly.x += jelly.vx;
+        jelly.y += jelly.vy;
+        jelly.pulse += 0.1;
+
+        if (jelly.x < jelly.radius || jelly.x > canvas.width - jelly.radius) jelly.vx *= -1;
+        if (jelly.y < jelly.radius || jelly.y > canvas.height - jelly.radius) jelly.vy *= -1;
+
+        const dist = Math.hypot((player.x + player.size/2) - jelly.x, (player.y + player.size/2) - jelly.y);
+        if (dist < player.size/2 + jelly.radius) {
+            score += jelly.points;
+            scoreEl.innerText = score;
+            
+            particles.push({ x: jelly.x, y: jelly.y, text: `+${jelly.points}`, alpha: 1.0 });
+
+            jellyfishes.splice(index, 1);
+            spawnJellyfish();
+        }
+    });
+
+    particles.forEach((p, index) => {
+        p.y -= 1.5;
+        p.alpha -= 0.03;
+        if (p.alpha <= 0) particles.splice(index, 1);
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Dasar Lantai
+    ctx.fillStyle = '#012a4a';
+    ctx.fillRect(0, canvas.height - 20, canvas.width, 20);
+
+    // Ubur-ubur
+    jellyfishes.forEach(jelly => {
+        ctx.save();
+        ctx.beginPath();
+        let currentRadius = jelly.radius + Math.sin(jelly.pulse) * 2;
+        ctx.arc(jelly.x, jelly.y, currentRadius, Math.PI, 0, false);
+        ctx.fillStyle = jelly.color;
+        ctx.shadowColor = jelly.color;
+        ctx.shadowBlur = 15;
+        ctx.fill();
+        ctx.closePath();
+
+        ctx.strokeStyle = jelly.color;
+        ctx.lineWidth = 2;
+        for (let i = -1; i <= 1; i++) {
+            ctx.beginPath();
+            ctx.moveTo(jelly.x + i * 8, jelly.y);
+            ctx.quadraticCurveTo(jelly.x + i * 15, jelly.y + 25, jelly.x + i * 5, jelly.y + 35);
+            ctx.stroke();
+        }
+        ctx.restore();
+    });
+
+    // Gambar Karakter Pemain (Avatar Karakter Keren dengan Initial Inisial Karakter)
+    ctx.save();
+    ctx.shadowColor = '#fcbf49';
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = player.color;
+    ctx.beginPath();
+    ctx.arc(player.x + player.size/2, player.y + player.size/2, player.size/1.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Tulis Inisial Muka Karakter (S / P / S) Biar Jelas Karakter Apa
+    ctx.fillStyle = '#000';
+    ctx.font = 'bold 18px Fredoka';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    let initial = karakter.charAt(0).toUpperCase();
+    ctx.fillText(initial, player.x + player.size/2, player.y + player.size/2);
+    ctx.restore();
+
+    // Partikel Angka
+    particles.forEach(p => {
+        ctx.save();
+        ctx.font = 'bold 18px Fredoka';
+        ctx.fillStyle = `rgba(252, 191, 73, ${p.alpha})`;
+        ctx.shadowColor = '#000';
+        ctx.shadowBlur = 4;
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+    });
+}
+
+function gameLoop() {
+    if (gameStarted) {
+        update();
+        draw();
+        requestAnimationFrame(gameLoop);
+    }
+}
+
+// Render awal sebelum tombol mulai diklik
+draw();
