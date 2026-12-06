@@ -11,12 +11,11 @@
         <!-- Badge Atas -->
         <div class="top-badge">🌊 BIKINI BOTTOM ARCADE 🌊</div>
 
-
         <!-- Judul Utama -->
         <h1 class="main-title">PILIH MISI & KARAKTER</h1>
         <p class="subtitle">Tentukan jagoan favoritmu di Bikini Bottom, lalu pilih game petualanganmu!</p>
 
-        <!-- Bagian 1: Pilih Karakter (Ditambah Squidward & Mr. Krabs) -->
+        <!-- Bagian 1: Pilih Karakter (5 Pilihan Utuh) -->
         <div class="section-box">
             <h2 class="section-label">1. PILIH KARAKTERMU (5 PILIHAN)</h2>
             <div class="card-grid char-grid">
@@ -26,26 +25,6 @@
                     <span class="tag tag-yellow">SEIMBANG</span>
                     <p class="perk">Kecepatan & jaring standar</p>
                 </div>
-
-                <div class="select-card game-card" onclick="bukaKuis()">
-    <div class="game-header">
-        <span class="badge-mode" style="background: #ff4757; color: white;">TRIVIA</span>
-    </div>
-    <h3>BIKINI BOTTOM QUIZ</h3>
-    <p>Uji seberapa kenal kamu sama warga Bikini Bottom & resep rahasia Krabby Patty!</p>
-    <button class="btn-play">MULAI KUIS</button>
-    <!-- Modal Pop-up Kuis -->
-<div id="quiz-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center;">
-    <div style="background:#0f2b3c; border:3px solid #f1c40f; border-radius:16px; padding:25px; max-width:480px; width:90%; text-align:center; color:white; font-family:sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-        <h2 style="color:#f1c40f; margin-top:0;">🧠 KUIS BIKINI BOTTOM</h2>
-        <p id="quiz-question" style="font-size:18px; margin:20px 0; line-height:1.4;">Pertanyaan muncul di sini...</p>
-        <div id="quiz-options" style="display:flex; flex-direction:column; gap:10px;"></div>
-        <p id="quiz-score-text" style="margin-top:15px; font-weight:bold; color:#2ed573;"></p>
-        <button onclick="tutupKuis()" style="margin-top:15px; background:#ff4757; color:white; border:none; padding:10px 25px; border-radius:8px; cursor:pointer; font-weight:bold;">TUTUP</button>
-    </div>
-</div>
-</div>
-        
 
                 <div class="select-card char-card" data-char="patrick" onclick="selectCharacter('patrick', this)">
                     <div class="emoji-icon">⭐</div>
@@ -77,7 +56,7 @@
             </div>
         </div>
 
-        <!-- Bagian 2: Pilih Game -->
+        <!-- Bagian 2: Pilih Game (Sekarang ada 3 Game termasuk Quiz) -->
         <div class="section-box">
             <h2 class="section-label">2. PILIH GAME</h2>
             <div class="card-grid game-grid">
@@ -100,7 +79,28 @@
                     <p>Kejar dan tangkap ubur-ubur sebanyak-banyaknya di Ladang Ubur-ubur sebelum waktu habis!</p>
                     <button class="btn-play">MAIN SEKARANG</button>
                 </div>
+
+                <!-- Game 3: Bikini Bottom Quiz -->
+                <div class="select-card game-card" onclick="bukaKuis()">
+                    <div class="game-header">
+                        <span class="badge-mode" style="background: #ff4757; color: white;">TRIVIA</span>
+                    </div>
+                    <h3>BIKINI BOTTOM QUIZ</h3>
+                    <p>Uji seberapa kenal kamu sama warga Bikini Bottom & resep rahasia Krabby Patty!</p>
+                    <button class="btn-play">MULAI KUIS</button>
+                </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal Pop-up Kuis (Ditaruh di luar card-grid agar tidak bentrok) -->
+    <div id="quiz-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:#0f2b3c; border:3px solid #f1c40f; border-radius:16px; padding:25px; max-width:480px; width:90%; text-align:center; color:white; font-family:sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <h2 style="color:#f1c40f; margin-top:0;">🧠 KUIS BIKINI BOTTOM</h2>
+            <p id="quiz-question" style="font-size:18px; margin:20px 0; line-height:1.4;">Pertanyaan muncul di sini...</p>
+            <div id="quiz-options" style="display:flex; flex-direction:column; gap:10px;"></div>
+            <p id="quiz-score-text" style="margin-top:15px; font-weight:bold; color:#2ed573;"></p>
+            <button onclick="tutupKuis()" style="margin-top:15px; background:#ff4757; color:white; border:none; padding:10px 25px; border-radius:8px; cursor:pointer; font-weight:bold;">TUTUP</button>
         </div>
     </div>
 
