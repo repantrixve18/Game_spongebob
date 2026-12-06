@@ -1,7 +1,7 @@
 // Cek karakter tersimpan saat halaman dibuka
 document.addEventListener('DOMContentLoaded', () => {
-    const savedChar = localStorage.getItem('karakterAktif') || 'spongebob';
-    localStorage.setItem('karakterAktif', savedChar);
+    const savedChar = localStorage.getItem('selectedCharacter') || 'spongebob';
+    localStorage.setItem('selectedCharacter', savedChar);
 
     // Highlight kartu karakter yang tersimpan
     document.querySelectorAll('.char-card').forEach(card => {
@@ -12,27 +12,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Fungsi saat user klik salah satu kartu karakter
+// Fungsi tunggal yang bersih untuk memilih karakter
 function selectCharacter(charName, element) {
-    localStorage.setItem('karakterAktif', charName);
-
-    // Pindahkan efek border aktif ke kartu yang diklik
+    // Hapus class active dari semua kartu karakter
     document.querySelectorAll('.char-card').forEach(card => {
         card.classList.remove('active');
     });
-    element.classList.add('active');
+    
+    // Tambahkan class active ke kartu yang sedang diklik
+    if (element) {
+        element.classList.add('active');
+    }
+    
+    // Simpan ke localStorage dengan key yang seragam
+    localStorage.setItem('selectedCharacter', charName);
+    console.log('Karakter terpilih:', charName);
 }
 
 // Fungsi pindah ke halaman game yang dipilih
 function playGame(gameUrl) {
     window.location.href = gameUrl;
-}
-
-let selectedChar = 'spongebob'; 
-
-function selectCharacter(charName) {
-    selectedChar = charName;
-    localStorage.setItem('selectedCharacter', charName);  
 }
 
 const dataKuis = [
@@ -103,6 +102,10 @@ function tampilkanSoal() {
 }
 
 function cekJawaban(pilihanUser) {
+    if (pilihanUser === dataKuis[indexSoal].benar) {
+        skorKuns += 20; // atau skorKuis
+    }
+    // Perbaikan kecil typo variabel skor jika ada
     if (pilihanUser === dataKuis[indexSoal].benar) {
         skorKuis += 20;
     }
