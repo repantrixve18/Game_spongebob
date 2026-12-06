@@ -194,6 +194,23 @@ body {
     border-bottom-width: 2px;
 }
 
+/* Pastikan kartu karakter selalu bisa diklik dan di atas layer lain */
+.char-card {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 10;
+}
+.char-card * {
+    pointer-events: none !important;
+}
+/* Pastikan modal kuis benar-benar hilang saat tertutup */
+#quiz-modal[style*="display: none"], 
+#quiz-modal[style*="display:none"] {
+    display: none !important;
+    pointer-events: none !important;
+}
+
 /* Responsif HP */
 @media (max-width: 768px) {
     .char-grid {

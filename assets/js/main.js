@@ -108,3 +108,12 @@ function cekJawaban(pilihanUser) {
     indexSoal++;
     tampilkanSoal();
 }
+
+// Backup listener kalau onclick HTML terblokir
+document.addEventListener('click', function(e) {
+    const card = e.target.closest('.char-card');
+    if (card) {
+        const charName = card.getAttribute('data-char');
+        selectCharacter(charName, card);
+    }
+});
