@@ -185,5 +185,15 @@ function gameLoop() {
     }
 }
 
+const playerChar = localStorage.getItem('selectedCharacter') || 'spongebob';
+
+// Atur statistik kecepatan atau kemampuan berdasarkan karakter
+let playerSpeed = 3; // default spongebob
+if (playerChar === 'sandy') {
+    playerSpeed = 5; // Sandy lari paling cepat
+} else if (playerChar === 'mr-krabs') {
+    // Keunggulan Mr Krabs (bonus skor)
+}
+
 // Render awal sebelum tombol mulai diklik
 draw();
