@@ -197,4 +197,5 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     draw();
+    console.log("Jellyfish.js aktif! Karakter dari localStorage:", localStorage.getItem('selectedCharacter'));
 });
