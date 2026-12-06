@@ -6,23 +6,34 @@ const charNameEl = document.getElementById('char-name');
 const startOverlay = document.getElementById('start-overlay');
 const startGameBtn = document.getElementById('start-game-btn');
 
-// Ambil karakter dari localStorage
-const karakter = localStorage.getItem('karakterAktif') || 'spongebob';
-charNameEl.innerText = karakter.toUpperCase();
+// AMBIL DARI KEY YANG SAMA DENGAN MENU UTAMA ('selectedCharacter')
+const karakter = localStorage.getItem('selectedCharacter') || 'spongebob';
+if (charNameEl) {
+    charNameEl.innerText = karakter.toUpperCase();
+}
 
 const warnaKarakter = {
     spongebob: '#e5ff00',
     patrick: '#ff758f',
     sandy: '#d4a373',
     squidward: '#48cae4',
+    'mr-krabs': '#e63946', // Disamakan format kodenya
     krabs: '#e63946'
 };
+
+// Kecepatan khusus Sandy (lebih cepat dari yang lain)
+let playerSpeed = 5;
+if (karakter === 'sandy') {
+    playerSpeed = 8;
+} else if (karakter === 'squidward') {
+    playerSpeed = 4; // Lebih presisi/pelan dikit
+}
 
 let player = {
     x: 425,
     y: 240,
     size: 45,
-    speed: karakter === 'sandy' ? 7 : 5,
+    speed: playerSpeed,
     color: warnaKarakter[karakter] || '#ffea00'
 };
 
@@ -57,25 +68,27 @@ window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
 window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
 // Tombol Mulai diklik
-startGameBtn.addEventListener('click', () => {
-    startOverlay.style.display = 'none';
-    gameStarted = true;
-    
-    // Mulai Timer Mundur
-    const countdown = setInterval(() => {
-        if (!gameStarted) return;
-        timeLeft--;
-        timerEl.innerText = timeLeft;
-        if (timeLeft <= 0) {
-            clearInterval(countdown);
-            gameStarted = false;
-            alert(`Waktu Habis! Skor akhir (${karakter.toUpperCase()}): ${score}`);
-            location.reload();
-        }
-    }, 1000);
-    
-    gameLoop();
-});
+if (startGameBtn) {
+    startGameBtn.addEventListener('click', () => {
+        startOverlay.style.display = 'none';
+        gameStarted = true;
+        
+        // Mulai Timer Mundur
+        const countdown = setInterval(() => {
+            if (!gameStarted) return;
+            timeLeft--;
+            if (timerEl) timerEl.innerText = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                gameStarted = false;
+                alert(`Waktu Habis! Skor akhir (${karakter.toUpperCase()}) kamu: ${score}`);
+                location.reload();
+            }
+        }, 1000);
+        
+        gameLoop();
+    });
+}
 
 function update() {
     if (!gameStarted) return;
@@ -97,10 +110,16 @@ function update() {
 
         const dist = Math.hypot((player.x + player.size/2) - jelly.x, (player.y + player.size/2) - jelly.y);
         if (dist < player.size/2 + jelly.radius) {
-            score += jelly.points;
-            scoreEl.innerText = score;
+            // Bonus poin tambahan jika karakter adalah Mr. Krabs
+            let earnedPoints = jelly.points;
+            if (karakter === 'mr-krabs' || karakter === 'krabs') {
+                earnedPoints += 5; // Bonus cuan Mr Krabs
+            }
+
+            score += earnedPoints;
+            if (scoreEl) scoreEl.innerText = score;
             
-            particles.push({ x: jelly.x, y: jelly.y, text: `+${jelly.points}`, alpha: 1.0 });
+            particles.push({ x: jelly.x, y: jelly.y, text: `+${earnedPoints}`, alpha: 1.0 });
 
             jellyfishes.splice(index, 1);
             spawnJellyfish();
@@ -115,6 +134,7 @@ function update() {
 }
 
 function draw() {
+    if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Dasar Lantai
@@ -144,7 +164,7 @@ function draw() {
         ctx.restore();
     });
 
-    // Gambar Karakter Pemain (Avatar Karakter Keren dengan Initial Inisial Karakter)
+    // Gambar Karakter Pemain (Avatar Karakter dengan Inisial Karakter)
     ctx.save();
     ctx.shadowColor = '#fcbf49';
     ctx.shadowBlur = 12;
@@ -156,7 +176,7 @@ function draw() {
     ctx.lineWidth = 3;
     ctx.stroke();
 
-    // Tulis Inisial Muka Karakter (S / P / S) Biar Jelas Karakter Apa
+    // Tulis Inisial Muka Karakter
     ctx.fillStyle = '#000';
     ctx.font = 'bold 18px Fredoka';
     ctx.textAlign = 'center';
@@ -183,16 +203,6 @@ function gameLoop() {
         draw();
         requestAnimationFrame(gameLoop);
     }
-}
-
-const playerChar = localStorage.getItem('selectedCharacter') || 'spongebob';
-
-// Atur statistik kecepatan atau kemampuan berdasarkan karakter
-let playerSpeed = 3; // default spongebob
-if (playerChar === 'sandy') {
-    playerSpeed = 5; // Sandy lari paling cepat
-} else if (playerChar === 'mr-krabs') {
-    // Keunggulan Mr Krabs (bonus skor)
 }
 
 // Render awal sebelum tombol mulai diklik
