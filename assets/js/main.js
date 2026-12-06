@@ -1,9 +1,8 @@
-// Cek karakter tersimpan saat halaman dibuka
+// Jalankan saat halaman siap
 document.addEventListener('DOMContentLoaded', () => {
     const savedChar = localStorage.getItem('selectedCharacter') || 'spongebob';
-    localStorage.setItem('selectedCharacter', savedChar);
-
-    // Highlight kartu karakter yang tersimpan
+    
+    // Highlight kartu karakter yang aktif sesuai penyimpanan
     document.querySelectorAll('.char-card').forEach(card => {
         card.classList.remove('active');
         if (card.dataset.char === savedChar) {
@@ -12,28 +11,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Fungsi tunggal yang bersih untuk memilih karakter
+// Fungsi untuk memilih karakter saat kartu diklik
 function selectCharacter(charName, element) {
-    // Hapus class active dari semua kartu karakter
+    // Hapus class 'active' dari seluruh kartu karakter
     document.querySelectorAll('.char-card').forEach(card => {
         card.classList.remove('active');
     });
     
-    // Tambahkan class active ke kartu yang sedang diklik
+    // Tambahkan class 'active' ke kartu yang sedang ditekan
     if (element) {
         element.classList.add('active');
     }
     
-    // Simpan ke localStorage dengan key yang seragam
+    // Simpan ke localStorage browser
     localStorage.setItem('selectedCharacter', charName);
-    console.log('Karakter terpilih:', charName);
+    console.log('Karakter berhasil dipilih:', charName);
 }
 
-// Fungsi pindah ke halaman game yang dipilih
+// Fungsi pindah halaman game
 function playGame(gameUrl) {
     window.location.href = gameUrl;
 }
 
+// Data Kuis Bikini Bottom
 const dataKuis = [
     {
         tanya: "Siapa nama peliharaan siput kesayangan SpongeBob?",
@@ -102,10 +102,6 @@ function tampilkanSoal() {
 }
 
 function cekJawaban(pilihanUser) {
-    if (pilihanUser === dataKuis[indexSoal].benar) {
-        skorKuns += 20; // atau skorKuis
-    }
-    // Perbaikan kecil typo variabel skor jika ada
     if (pilihanUser === dataKuis[indexSoal].benar) {
         skorKuis += 20;
     }
