@@ -2,32 +2,60 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bikini Bottom Arcade</title>
-    <!-- Hubungkan ke file CSS terpisah -->
-    <link rel="stylesheet" href="assets/css/main.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jellyfish Catch - Bikini Bottom Arcade</title>
+    <link rel="stylesheet" href="../../assets/css/jellyfish.css">
 </head>
 <body>
+    <!-- Tombol Kembali ke Menu Utama -->
+    <button class="btn-back-menu" onclick="window.location.href='../../index.html'">⬅ MENU UTAMA</button>
 
-    <div class="arcade-container">
-        <h1>🌊 BIKINI BOTTOM ARCADE 🍍</h1>
-        <p class="subtitle">Pilih petualangan seru lu di bawah laut!</p>
+    <!-- Tombol Ganti Karakter -->
+    <button onclick="gantiKarakter()" style="position: fixed; top: 20px; right: 20px; z-index: 100; padding: 10px 18px; background: #48cae4; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">🔄 Ganti Karakter</button>
 
-        <!-- Menu Pilihan Game -->
-        <div class="game-list">
-            <div class="game-card">
-                <h3>JELLYFISH CATCH</h3>
-                <p>Kejar dan tangkap ubur-ubur sebanyak-banyaknya sebelum waktu habis!</p>
-                <button class="btn-main" onclick="location.href='games/jellyfish.html'">MAIN SEKARANG</button>
+    <div id="game-wrapper">
+        <div class="hud">
+            <div class="hud-pill">JAGOAN: <b id="char-name">SPONGEBOB</b></div>
+            <div class="hud-pill">SKOR: <b id="score">0</b></div>
+            <div class="hud-pill">WAKTU: <b id="timer">60</b>s</div>
+        </div>
+
+        <!-- MODAL PEMILIHAN KARAKTER -->
+        <div id="character-select-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999;">
+            <h2 style="color: #ffcc00; text-shadow: 2px 2px #ff6600; margin-bottom: 20px;">PILIH JAGOANMU!</h2>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; max-width: 600px;">
+                <button onclick="pilihKarakterDalamGame('spongebob')" style="padding: 15px 25px; background: #e5ff00; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">SpongeBob</button>
+                <button onclick="pilihKarakterDalamGame('patrick')" style="padding: 15px 25px; background: #ff758f; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Patrick</button>
+                <button onclick="pilihKarakterDalamGame('sandy')" style="padding: 15px 25px; background: #d4a373; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Sandy</button>
+                <button onclick="pilihKarakterDalamGame('squidward')" style="padding: 15px 25px; background: #48cae4; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Squidward</button>
+                <button onclick="pilihKarakterDalamGame('mr-krabs')" style="padding: 15px 25px; background: #e63946; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Mr. Krabs</button>
             </div>
+        </div>
 
-            <div class="game-card">
-                <h3>PLANKTON HEIST</h3>
-                <p>Menyusup ke Krusty Krab, curi Resep Rahasia, dan kabur dari Tuan Krabs!</p>
-                <button class="btn-main" onclick="location.href='games/plankton.html'">MAIN SEKARANG</button>
+        <div class="canvas-container">
+            <canvas id="jellyCanvas" width="900" height="520"></canvas>
+
+            <!-- Layar Start Overlay -->
+            <div id="start-overlay" class="overlay-screen">
+                <h2>JELLYFISH FIELDS</h2>
+                <p>Tangkap ubur-ubur neon sebanyak-banyaknya sebelum waktu habis!</p>
+                <button id="start-game-btn" class="btn-start">MULAI TANGKAP!</button>
             </div>
         </div>
     </div>
-<script src="assets/js/main.js"></script>
+
+    <!-- Fungsi tombol (di HTML supaya tidak tergantung file JS) -->
+    <script>
+        function pilihKarakterDalamGame(k) {
+            localStorage.setItem('selectedCharacter', k);
+            location.reload();
+        }
+        function gantiKarakter() {
+            localStorage.removeItem('selectedCharacter');
+            location.reload();
+        }
+    </script>
+
+    <script src="../../assets/js/jellyfish.js"></script>
 </body>
 </html>

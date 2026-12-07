@@ -9,7 +9,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const modalPilih = document.getElementById('character-select-modal');
 
     // ==========================================
-    // DEKLARASI & MUAT ASET GAMBAR KARAKTER (SPRITES)
+    // MUAT GAMBAR KARAKTER
     // ==========================================
     const characterImages = {};
     const daftarKarakterImg = ['spongebob', 'patrick', 'sandy', 'squidward', 'mr-krabs'];
@@ -21,7 +21,7 @@ window.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================
-    // AMBIL DATA KARAKTER DARI LOCALSTORAGE
+    // AMBIL KARAKTER DARI LOCALSTORAGE
     // ==========================================
     const tersimpan = localStorage.getItem('selectedCharacter');
     let karakter = tersimpan ? tersimpan.toLowerCase().trim() : 'spongebob';
@@ -66,10 +66,6 @@ window.addEventListener('DOMContentLoaded', () => {
     let jellyfishes = [];
     let particles = [];
 
-    for (let i = 0; i < 8; i++) {
-        spawnJellyfish();
-    }
-
     function spawnJellyfish() {
         const isRare = Math.random() < 0.25;
         jellyfishes.push({
@@ -82,6 +78,10 @@ window.addEventListener('DOMContentLoaded', () => {
             points: isRare ? 30 : 10,
             pulse: Math.random() * Math.PI
         });
+    }
+
+    for (let i = 0; i < 8; i++) {
+        spawnJellyfish();
     }
 
     window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
@@ -103,7 +103,7 @@ window.addEventListener('DOMContentLoaded', () => {
                     alert(`Waktu Habis! Skor akhir (${karakter.toUpperCase()}): ${score}`);
 
                     // ==========================================
-                    // KIRIM SKOR KE BACKEND RAILWAY (PRODUCTION)
+                    // KIRIM SKOR KE BACKEND RAILWAY
                     // ==========================================
                     fetch('https://spongebobarcadeadmin-production.up.railway.app/api/save-score', {
                         method: 'POST',
@@ -206,7 +206,7 @@ window.addEventListener('DOMContentLoaded', () => {
         });
 
         // ==========================================
-        // GAMBAR KARAKTER (SPRITE IMAGE) + EFEK JARING
+        // GAMBAR KARAKTER (SPRITE) + EFEK JARING
         // ==========================================
         ctx.save();
         let imgKarakter = characterImages[karakter] || characterImages['spongebob'];
@@ -220,7 +220,7 @@ window.addEventListener('DOMContentLoaded', () => {
             ctx.lineWidth = 3;
             ctx.stroke();
         } else {
-            // Fallback kalau gambar gagal dimuat: lingkaran berinisial
+            // Fallback kalau gambar gagal dimuat
             ctx.shadowColor = '#fcbf49';
             ctx.shadowBlur = 12;
             ctx.fillStyle = player.color;
@@ -259,22 +259,9 @@ window.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Gambar pertama kali, lalu gambar ulang saat semua gambar selesai dimuat
+    // Gambar pertama kali, dan gambar ulang saat gambar selesai dimuat
     draw();
     Object.values(characterImages).forEach(img => {
         img.addEventListener('load', () => { if (!gameStarted) draw(); });
     });
 });
-
-// ==========================================
-// FUNGSI GLOBAL (dipanggil dari tombol di HTML)
-// ==========================================
-window.pilihKarakterDalamGame = function (karakterPilihan) {
-    localStorage.setItem('selectedCharacter', karakterPilihan);
-    location.reload();
-};
-
-window.gantiKarakter = function () {
-    localStorage.removeItem('selectedCharacter');
-    location.reload();
-};
