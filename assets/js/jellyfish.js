@@ -56,7 +56,8 @@ window.addEventListener('DOMContentLoaded', () => {
     daftarKarakterImg.forEach(char => {
         const img = new Image();
         // Sesuaikan path folder gambar lu di sini (contoh: '../images/spongebob.png')
-        img.src = `../images/${char}.png`; 
+       // Sesuaikan path jika folder images ada di dalam folder games/images/
+img.src = `../../images/${char}.png`;
         characterImages[char] = img;
     });
 
