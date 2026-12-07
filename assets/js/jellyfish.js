@@ -6,6 +6,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const charNameEl = document.getElementById('char-name');
     const startOverlay = document.getElementById('start-overlay');
     const startGameBtn = document.getElementById('start-game-btn');
+    const modalPilih = document.getElementById('character-select-modal');
 
     // ==========================================
     // DEKLARASI & MUAT ASET GAMBAR KARAKTER (SPRITES)
@@ -15,17 +16,23 @@ window.addEventListener('DOMContentLoaded', () => {
 
     daftarKarakterImg.forEach(char => {
         const img = new Image();
-        img.src = `../images/${char}.png`; 
+        img.src = `../../assets/images/${char}.png`;
         characterImages[char] = img;
     });
 
     // ==========================================
     // AMBIL DATA KARAKTER DARI LOCALSTORAGE
     // ==========================================
-    let karakter = localStorage.getItem('selectedCharacter') ? localStorage.getItem('selectedCharacter').toLowerCase().trim() : 'spongebob';
-    
+    const tersimpan = localStorage.getItem('selectedCharacter');
+    let karakter = tersimpan ? tersimpan.toLowerCase().trim() : 'spongebob';
+
     if (charNameEl) {
         charNameEl.innerText = karakter.toUpperCase();
+    }
+
+    // Sembunyikan modal kalau karakter sudah dipilih
+    if (modalPilih && tersimpan) {
+        modalPilih.style.display = 'none';
     }
 
     const warnaKarakter = {
@@ -59,36 +66,12 @@ window.addEventListener('DOMContentLoaded', () => {
     let jellyfishes = [];
     let particles = [];
 
-    // ==========================================
-    // BUAT MODAL PILIH KARAKTER OTOMATIS DI LAYAR
-    // ==========================================
-    if (!localStorage.getItem('selectedCharacter')) {
-        buatModalPilihKarakter();
-    }
-
-    function buatModalPilihKarakter() {
-        const modalDiv = document.createElement('div');
-        modalDiv.id = 'dynamic-char-modal';
-        modalDiv.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;';
-        modalDiv.innerHTML = `
-            <h2 style="color: #ffcc00; text-shadow: 2px 2px #ff6600; margin-bottom: 20px; font-family: Arial, sans-serif;">PILIH JAGOAN BIKINI BOTTOM!</h2>
-            <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; max-width: 600px;">
-                <button onclick="pilihKarakterDalamGame('spongebob')" style="padding: 15px 25px; background: #e5ff00; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">SpongeBob</button>
-                <button onclick="pilihKarakterDalamGame('patrick')" style="padding: 15px 25px; background: #ff758f; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Patrick</button>
-                <button onclick="pilihKarakterDalamGame('sandy')" style="padding: 15px 25px; background: #d4a373; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Sandy</button>
-                <button onclick="pilihKarakterDalamGame('squidward')" style="padding: 15px 25px; background: #48cae4; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Squidward</button>
-                <button onclick="pilihKarakterDalamGame('mr-krabs')" style="padding: 15px 25px; background: #e63946; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Mr. Krabs</button>
-            </div>
-        `;
-        document.body.appendChild(modalDiv);
-    }
-
     for (let i = 0; i < 8; i++) {
         spawnJellyfish();
     }
 
     function spawnJellyfish() {
-        const isRare = Math.random() < 0.25; 
+        const isRare = Math.random() < 0.25;
         jellyfishes.push({
             x: Math.random() * (canvas.width - 60) + 30,
             y: Math.random() * (canvas.height - 60) + 30,
@@ -108,7 +91,7 @@ window.addEventListener('DOMContentLoaded', () => {
         startGameBtn.addEventListener('click', () => {
             if (startOverlay) startOverlay.style.display = 'none';
             gameStarted = true;
-            
+
             const countdown = setInterval(() => {
                 if (!gameStarted) return;
                 timeLeft--;
@@ -116,7 +99,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 if (timeLeft <= 0) {
                     clearInterval(countdown);
                     gameStarted = false;
-                    
+
                     alert(`Waktu Habis! Skor akhir (${karakter.toUpperCase()}): ${score}`);
 
                     // ==========================================
@@ -146,7 +129,7 @@ window.addEventListener('DOMContentLoaded', () => {
                     });
                 }
             }, 1000);
-            
+
             gameLoop();
         });
     }
@@ -159,7 +142,8 @@ window.addEventListener('DOMContentLoaded', () => {
         if ((keys['a'] || keys['arrowleft']) && player.x > 10) player.x -= player.speed;
         if ((keys['d'] || keys['arrowright']) && player.x < canvas.width - player.size - 10) player.x += player.speed;
 
-        jellyfishes.forEach((jelly, index) => {
+        for (let index = jellyfishes.length - 1; index >= 0; index--) {
+            const jelly = jellyfishes[index];
             jelly.x += jelly.vx;
             jelly.y += jelly.vy;
             jelly.pulse += 0.1;
@@ -167,8 +151,8 @@ window.addEventListener('DOMContentLoaded', () => {
             if (jelly.x < jelly.radius || jelly.x > canvas.width - jelly.radius) jelly.vx *= -1;
             if (jelly.y < jelly.radius || jelly.y > canvas.height - jelly.radius) jelly.vy *= -1;
 
-            const dist = Math.hypot((player.x + player.size/2) - jelly.x, (player.y + player.size/2) - jelly.y);
-            if (dist < player.size/2 + jelly.radius) {
+            const dist = Math.hypot((player.x + player.size / 2) - jelly.x, (player.y + player.size / 2) - jelly.y);
+            if (dist < player.size / 2 + jelly.radius) {
                 let earnedPoints = jelly.points;
                 if (karakter === 'mr-krabs' || karakter === 'krabs') {
                     earnedPoints += 5;
@@ -176,19 +160,20 @@ window.addEventListener('DOMContentLoaded', () => {
 
                 score += earnedPoints;
                 if (scoreEl) scoreEl.innerText = score;
-                
+
                 particles.push({ x: jelly.x, y: jelly.y, text: `+${earnedPoints}`, alpha: 1.0 });
 
                 jellyfishes.splice(index, 1);
                 spawnJellyfish();
             }
-        });
+        }
 
-        particles.forEach((p, index) => {
+        for (let index = particles.length - 1; index >= 0; index--) {
+            const p = particles[index];
             p.y -= 1.5;
             p.alpha -= 0.03;
             if (p.alpha <= 0) particles.splice(index, 1);
-        });
+        }
     }
 
     function draw() {
@@ -235,11 +220,12 @@ window.addEventListener('DOMContentLoaded', () => {
             ctx.lineWidth = 3;
             ctx.stroke();
         } else {
+            // Fallback kalau gambar gagal dimuat: lingkaran berinisial
             ctx.shadowColor = '#fcbf49';
             ctx.shadowBlur = 12;
             ctx.fillStyle = player.color;
             ctx.beginPath();
-            ctx.arc(player.x + player.size/2, player.y + player.size/2, player.size/1.5, 0, Math.PI * 2);
+            ctx.arc(player.x + player.size / 2, player.y + player.size / 2, player.size / 1.5, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = '#000';
             ctx.lineWidth = 3;
@@ -250,7 +236,7 @@ window.addEventListener('DOMContentLoaded', () => {
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             let initial = karakter.charAt(0).toUpperCase();
-            ctx.fillText(initial, player.x + player.size/2, player.y + player.size/2);
+            ctx.fillText(initial, player.x + player.size / 2, player.y + player.size / 2);
         }
         ctx.restore();
 
@@ -273,13 +259,22 @@ window.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Gambar pertama kali, lalu gambar ulang saat semua gambar selesai dimuat
     draw();
+    Object.values(characterImages).forEach(img => {
+        img.addEventListener('load', () => { if (!gameStarted) draw(); });
+    });
 });
 
-// Fungsi global untuk tombol pemilihan karakter di dalam modal
-window.pilihKarakterDalamGame = function(karakterPilihan) {
+// ==========================================
+// FUNGSI GLOBAL (dipanggil dari tombol di HTML)
+// ==========================================
+window.pilihKarakterDalamGame = function (karakterPilihan) {
     localStorage.setItem('selectedCharacter', karakterPilihan);
-    const modal = document.getElementById('dynamic-char-modal');
-    if (modal) modal.remove();
+    location.reload();
+};
+
+window.gantiKarakter = function () {
+    localStorage.removeItem('selectedCharacter');
     location.reload();
 };

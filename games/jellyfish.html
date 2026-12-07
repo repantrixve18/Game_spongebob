@@ -10,6 +10,9 @@
     <!-- Tombol Kembali ke Menu Utama -->
     <button class="btn-back-menu" onclick="window.location.href='../../index.html'">⬅ MENU UTAMA</button>
 
+    <!-- Tombol Ganti Karakter -->
+    <button onclick="gantiKarakter()" style="position: fixed; top: 20px; right: 20px; z-index: 100; padding: 10px 18px; background: #48cae4; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">🔄 Ganti Karakter</button>
+
     <div id="game-wrapper">
         <div class="hud">
             <div class="hud-pill">JAGOAN: <b id="char-name">SPONGEBOB</b></div>
@@ -18,29 +21,11 @@
         </div>
 
         <!-- MODAL PEMILIHAN KARAKTER DI DALAM GAME -->
-<div id="character-select-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999;">
-    <h2 style="color: #ffcc00; text-shadow: 2px 2px #ff6600; margin-bottom: 20px;">PILIH JAGOANMU!</h2>
-    <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; max-width: 600px;">
-        <button onclick="pilihKarakterDalamGame('spongebob')" style="padding: 15px 25px; background: #e5ff00; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">SpongeBob</button>
-        <button onclick="pilihKarakterDalamGame('patrick')" style="padding: 15px 25px; background: #ff758f; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Patrick</button>
-        <button onclick="pilihKarakterNelang('sandy')" style="padding: 15px 25px; background: #d4a373; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Sandy</button>
-        <button onclick="pilihKarakterDalamGame('squidward')" style="padding: 15px 25px; background: #48cae4; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Squidward</button>
-        <button onclick="pilihKarakterDalamGame('mr-krabs')" style="padding: 15px 25px; background: #e63946; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Mr. Krabs</button>
-    </div>
-</div>
-        
-        <div class="canvas-container">
-            <canvas id="jellyCanvas" width="900" height="520"></canvas>
-            
-            <!-- Layar Start Overlay (Tombol Mulai) -->
-            <div id="start-overlay" class="overlay-screen">
-                <h2>JELLYFISH FIELDS</h2>
-                <p>Tangkap ubur-ubur neon sebanyak-banyaknya sebelum waktu habis!</p>
-                <button id="start-game-btn" class="btn-start">MULAI TANGKAP!</button>
-            </div>
-        </div>
-    </div>
-
-   <script src="../../assets/js/jellyfish.js"></script>
-</body>
-</html>
+        <div id="character-select-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999;">
+            <h2 style="color: #ffcc00; text-shadow: 2px 2px #ff6600; margin-bottom: 20px;">PILIH JAGOANMU!</h2>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; max-width: 600px;">
+                <button onclick="pilihKarakterDalamGame('spongebob')" style="padding: 15px 25px; background: #e5ff00; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">SpongeBob</button>
+                <button onclick="pilihKarakterDalamGame('patrick')" style="padding: 15px 25px; background: #ff758f; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Patrick</button>
+                <button onclick="pilihKarakterDalamGame('sandy')" style="padding: 15px 25px; background: #d4a373; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Sandy</button>
+                <button onclick="pilihKarakterDalamGame('squidward')" style="padding: 15px 25px; background: #48cae4; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Squidward</button>
+                <button onclick="pilihKarakterDalamGame('mr-krabs')" style="padding: 15px 25px; background: #e63946; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Mr. Krabs</button>
