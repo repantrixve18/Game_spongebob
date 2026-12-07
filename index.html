@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bikini Bottom Arcade - Pilih Game & Karakter</title>
+    <title>Bikini Bottom Arcade - Pilih Game</title>
     <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
@@ -12,53 +12,12 @@
         <div class="top-badge">🌊 BIKINI BOTTOM ARCADE 🌊</div>
 
         <!-- Judul Utama -->
-        <h1 class="main-title">PILIH MISI & KARAKTER</h1>
-        <p class="subtitle">Tentukan jagoan favoritmu di Bikini Bottom, lalu pilih game petualanganmu!</p>
+        <h1 class="main-title">PILIH MISI PETUALANGANMU</h1>
+        <p class="subtitle">Pilih game arcade favoritmu di Bikini Bottom dan mulai beraksi sekarang!</p>
 
-        <!-- Bagian 1: Pilih Karakter (5 Pilihan Utuh) -->
+        <!-- Bagian Utama: Pilih Game -->
         <div class="section-box">
-            <h2 class="section-label">1. PILIH KARAKTERMU (5 PILIHAN)</h2>
-            <div class="card-grid char-grid">
-                <div class="select-card char-card active" data-char="spongebob" onclick="selectCharacter('spongebob', this)">
-                    <div class="emoji-icon">🧽</div>
-                    <h3>SPONGEBOB</h3>
-                    <span class="tag tag-yellow">SEIMBANG</span>
-                    <p class="perk">Kecepatan & jaring standar</p>
-                </div>
-
-                <div class="select-card char-card" data-char="patrick" onclick="selectCharacter('patrick', this)">
-                    <div class="emoji-icon">⭐</div>
-                    <h3>PATRICK</h3>
-                    <span class="tag tag-pink">JARING LEBAR</span>
-                    <p class="perk">Area tangkap ubur-ubur luas</p>
-                </div>
-
-                <div class="select-card char-card" data-char="sandy" onclick="selectCharacter('sandy', this)">
-                    <div class="emoji-icon">🐿️</div>
-                    <h3>SANDY</h3>
-                    <span class="tag tag-orange">SUPER CEPAT</span>
-                    <p class="perk">Lari & gerakan paling lincah</p>
-                </div>
-
-                <div class="select-card char-card" data-char="squidward" onclick="selectCharacter('squidward', this)">
-                    <div class="emoji-icon">🎷</div>
-                    <h3>SQUIDWARD</h3>
-                    <span class="tag tag-blue">TENANG & ANGGUN</span>
-                    <p class="perk">Kontrol stabil & presisi tinggi</p>
-                </div>
-
-                <div class="select-card char-card" data-char="krabs" onclick="selectCharacter('krabs', this)">
-                    <div class="emoji-icon">🦀</div>
-                    <h3>MR. KRABS</h3>
-                    <span class="tag tag-red">PEMBURU ULUNG</span>
-                    <p class="perk">Fokus skor & bonus ekstra</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Bagian 2: Pilih Game (Sekarang ada 3 Game termasuk Quiz) -->
-        <div class="section-box">
-            <h2 class="section-label">2. PILIH GAME</h2>
+            <h2 class="section-label">PILIH GAME</h2>
             <div class="card-grid game-grid">
                 <!-- Game 1: Plankton Heist -->
                 <div class="select-card game-card" onclick="playGame('games/plankton-heist/index.html')">
@@ -93,7 +52,7 @@
         </div>
     </div>
 
-    <!-- Modal Pop-up Kuis (Ditaruh di luar card-grid agar tidak bentrok) -->
+    <!-- Modal Pop-up Kuis -->
     <div id="quiz-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center;">
         <div style="background:#0f2b3c; border:3px solid #f1c40f; border-radius:16px; padding:25px; max-width:480px; width:90%; text-align:center; color:white; font-family:sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
             <h2 style="color:#f1c40f; margin-top:0;">🧠 KUIS BIKINI BOTTOM</h2>
