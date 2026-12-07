@@ -29,14 +29,36 @@
                 <button onclick="pilihKarakterDalamGame('sandy')" style="padding: 15px 25px; background: #d4a373; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Sandy</button>
                 <button onclick="pilihKarakterDalamGame('squidward')" style="padding: 15px 25px; background: #48cae4; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Squidward</button>
                 <button onclick="pilihKarakterDalamGame('mr-krabs')" style="padding: 15px 25px; background: #e63946; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Mr. Krabs</button>
+            </div>
+        </div>
 
-<script>
-    function pilihKarakterDalamGame(k) {
-        localStorage.setItem('selectedCharacter', k);
-        location.reload();
-    }
-    function gantiKarakter() {
-        localStorage.removeItem('selectedCharacter');
-        location.reload();
-    }
-</script>
+        <div class="canvas-container">
+            <canvas id="jellyCanvas" width="900" height="520"></canvas>
+
+            <!-- Layar Start Overlay -->
+            <div id="start-overlay" class="overlay-screen">
+                <h2>JELLYFISH FIELDS</h2>
+                <p>Tangkap ubur-ubur neon sebanyak-banyaknya sebelum waktu habis!</p>
+                <button id="start-game-btn" class="btn-start">MULAI TANGKAP!</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function pilihKarakterDalamGame(k) {
+            localStorage.setItem('selectedCharacter', k);
+            location.reload();
+        }
+        function gantiKarakter() {
+            localStorage.removeItem('selectedCharacter');
+            location.reload();
+        }
+
+        // Sembunyikan modal kalau karakter sudah dipilih
+        if (localStorage.getItem('selectedCharacter')) {
+            document.getElementById('character-select-modal').style.display = 'none';
+        }
+    </script>
+    <script src="../../assets/js/jellyfish.js?v=2"></script>
+</body>
+</html>
