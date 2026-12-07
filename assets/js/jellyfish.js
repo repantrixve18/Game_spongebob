@@ -49,13 +49,11 @@ window.addEventListener('DOMContentLoaded', () => {
 
     // ==========================================
     // MUAT ASET GAMBAR KARAKTER (SPRITES)
-    // ==========================================
-    const characterImages = {};
-    const daftarKarakterImg = ['spongebob', 'patrick', 'sandy', 'squidward', 'mr-krabs'];
+   const daftarKarakterImg = ['spongebob', 'patrick', 'sandy', 'squidward', 'mr-krabs'];
 
-   daftarKarakterImg.forEach(char => {
+daftarKarakterImg.forEach(char => {
     const img = new Image();
-    // Mundur satu tingkat keluar dari folder games/jellyfish-catch/ ke root utama, lalu masuk ke images/
+    // Karena JS ada di assets/js/ dan gambar di assets/images/, cukup naik satu tingkat ke assets/ lalu masuk ke images/
     img.src = `../images/${char}.png`; 
     characterImages[char] = img;
 });
