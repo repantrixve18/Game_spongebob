@@ -53,14 +53,12 @@ window.addEventListener('DOMContentLoaded', () => {
     const characterImages = {};
     const daftarKarakterImg = ['spongebob', 'patrick', 'sandy', 'squidward', 'mr-krabs'];
 
-    daftarKarakterImg.forEach(char => {
-        const img = new Image();
-        // Sesuaikan path folder gambar lu di sini (contoh: '../images/spongebob.png')
-       // Sesuaikan path jika folder images ada di dalam folder games/images/
-img.src = `../../images/${char}.png`;
-        characterImages[char] = img;
-    });
-
+   daftarKarakterImg.forEach(char => {
+    const img = new Image();
+    // Mundur satu tingkat keluar dari folder games/jellyfish-catch/ ke root utama, lalu masuk ke images/
+    img.src = `../images/${char}.png`; 
+    characterImages[char] = img;
+});
     // ==========================================
     // BUAT MODAL PILIH KARAKTER OTOMATIS DI LAYAR
     // ==========================================
