@@ -1,222 +1,83 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap');
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Fredoka', sans-serif;
-}
-
 body {
-    background: radial-gradient(circle at center, #03045e 0%, #023e8a 50%, #001219 100%);
+    margin: 0;
     min-height: 100vh;
+    /* Ganti 'img/bikini-bottom-bg.jpg' dengan path gambar latar belakang lu */
+    background-image: linear-gradient(rgba(10, 45, 75, 0.5), rgba(10, 45, 75, 0.7)), url('img/bikini-bottom-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    animation: arusLaut 16s ease-in-out infinite alternate;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
-    color: #ffffff;
 }
 
-/* Container Utama */
-.hub-container {
-    width: 100%;
-    max-width: 1000px;
-    background: linear-gradient(180deg, rgba(27, 73, 101, 0.85) 0%, rgba(29, 78, 78, 0.85) 55%, rgba(30, 70, 32, 0.85) 100%);
-    border: 4px solid #fcbf49;
-    border-radius: 20px;
-    padding: 30px 25px;
+@keyframes arusLaut {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+.arcade-container {
     text-align: center;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 2px 10px rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(5px);
+    background: rgba(0, 0, 0, 0.65);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    max-width: 650px;
+    width: 90%;
+    border: 3px solid #ffcc00;
 }
 
-.top-badge {
-    display: inline-block;
-    background: #d62828;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 6px 18px;
-    border-radius: 20px;
-    letter-spacing: 1.5px;
-    margin-bottom: 10px;
-    box-shadow: 0 4px 10px rgba(214, 40, 40, 0.4);
-}
-
-.main-title {
-    color: #fcbf49;
-    font-size: 40px;
-    font-weight: 700;
-    text-shadow: 3px 3px 0px #b5651d, 0 0 15px rgba(252, 191, 73, 0.4);
-    letter-spacing: 1px;
-    margin-bottom: 6px;
+h1 {
+    color: #ffcc00;
+    text-shadow: 2px 2px #ff6600;
+    margin-bottom: 5px;
+    font-size: 28px;
 }
 
 .subtitle {
-    color: #e0fbfc;
-    font-size: 15px;
+    color: #ddd;
     margin-bottom: 25px;
 }
 
-.section-box {
-    margin-bottom: 22px;
-}
-
-.section-label {
-    font-size: 13px;
-    color: #fcbf49;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-}
-
-/* Grid Kartu */
-.card-grid {
-    display: grid;
-    gap: 12px;
-}
-
-.char-grid {
-    grid-template-columns: repeat(5, 1fr); /* 5 Karakter berjejer rapi */
-}
-
-.game-grid {
-    grid-template-columns: repeat(2, 1fr);
-}
-
-/* Styling Kartu */
-.select-card {
-    background: rgba(13, 33, 55, 0.65);
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
-    padding: 15px 10px;
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.select-card:hover {
-    transform: translateY(-6px);
-    border-color: #fcbf49;
-    background: rgba(13, 33, 55, 0.9);
-    box-shadow: 0 8px 20px rgba(252, 191, 73, 0.3);
-}
-
-/* Kartu Karakter Aktif */
-.char-card.active {
-    background: rgba(193, 18, 31, 0.75);
-    border: 2px solid #fcbf49;
-    box-shadow: 0 0 20px rgba(252, 191, 73, 0.5);
-    transform: translateY(-4px);
-}
-
-.emoji-icon {
-    font-size: 32px;
-    margin-bottom: 6px;
-}
-
-.select-card h3 {
-    font-size: 15px;
-    margin-bottom: 4px;
-    color: #fff;
-}
-
-.perk {
-    font-size: 11px;
-    color: #cbd5e1;
-    margin-top: 4px;
-    line-height: 1.2;
-}
-
-/* Tag Karakter */
-.tag {
-    display: inline-block;
-    font-size: 9px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 4px;
-    color: #000;
-}
-.tag-yellow { background: #fcbf49; }
-.tag-pink { background: #ff758f; color: #fff; }
-.tag-orange { background: #f77f00; color: #fff; }
-.tag-blue { background: #48cae4; color: #000; }
-.tag-red { background: #e63946; color: #fff; }
-
-/* Kartu Game */
 .game-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-align: left;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 15px 0;
     padding: 20px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 204, 0, 0.5);
+    transition: 0.3s;
 }
 
-.game-card.featured {
-    border-color: rgba(252, 191, 73, 0.5);
+.game-card:hover {
+    border-color: #ffcc00;
+    transform: translateY(-3px);
 }
 
-.badge-mode {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 6px;
-    display: inline-block;
-    margin-bottom: 8px;
-}
-.badge-mode.stealth { background: #3a86ff; color: #fff; }
-.badge-mode.arcade { background: #06d6a0; color: #003049; }
-
-.game-card p {
-    font-size: 13px;
-    color: #e2e8f0;
-    line-height: 1.3;
-    margin-bottom: 15px;
+.game-card h3 {
+    color: #00ffff;
+    margin-top: 0;
 }
 
-/* Tombol Main */
-.btn-play {
-    width: 100%;
-    background: #fcbf49;
-    color: #1d3557;
+.btn-main {
+    background-color: #ffcc00;
+    color: #000;
     border: none;
-    border-bottom: 4px solid #d97706;
-    border-radius: 20px;
-    padding: 10px;
-    font-size: 14px;
-    font-weight: 700;
+    padding: 12px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
     cursor: pointer;
-    transition: transform 0.1s;
+    transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(255, 204, 0, 0.4);
 }
 
-.btn-play:active {
-    transform: translateY(2px);
-    border-bottom-width: 2px;
-}
-
-/* Pastikan kartu karakter selalu bisa diklik dan di atas layer lain */
-.char-card {
-    cursor: pointer !important;
-    pointer-events: auto !important;
-    position: relative;
-    z-index: 10;
-}
-.char-card * {
-    pointer-events: none !important;
-}
-/* Pastikan modal kuis benar-benar hilang saat tertutup */
-#quiz-modal[style*="display: none"], 
-#quiz-modal[style*="display:none"] {
-    display: none !important;
-    pointer-events: none !important;
-}
-
-/* Responsif HP */
-@media (max-width: 768px) {
-    .char-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-    .game-grid {
-        grid-template-columns: 1fr;
-    }
+.btn-main:hover {
+    background-color: #ffaa00;
+    transform: scale(1.05);
 }

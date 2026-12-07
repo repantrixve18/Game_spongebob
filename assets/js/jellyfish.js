@@ -7,11 +7,13 @@ window.addEventListener('DOMContentLoaded', () => {
     const startOverlay = document.getElementById('start-overlay');
     const startGameBtn = document.getElementById('start-game-btn');
 
-    // AMBIL DATA DARI LOCALSTORAGE
-    const storedChar = localStorage.getItem('selectedCharacter');
-    console.log("Karakter terbaca dari localStorage:", storedChar); // Cek F12 nanti
-
-    const karakter = storedChar ? storedChar.toLowerCase().trim() : 'spongebob';
+    // ==========================================
+    // PILIH KARAKTER DI DALAM GAME (MODAL / TOMBOL)
+    // ==========================================
+    let karakter = localStorage.getItem('selectedCharacter') ? localStorage.getItem('selectedCharacter').toLowerCase().trim() : 'spongebob';
+    
+    // Jika ingin menampilkan pilihan karakter langsung di layar start overlay:
+    // Lu bisa pastikan elemen pilihan karakter ada di HTML atau pakai default dari localStorage.
     if (charNameEl) {
         charNameEl.innerText = karakter.toUpperCase();
     }
@@ -80,8 +82,34 @@ window.addEventListener('DOMContentLoaded', () => {
                 if (timeLeft <= 0) {
                     clearInterval(countdown);
                     gameStarted = false;
+                    
                     alert(`Waktu Habis! Skor akhir (${karakter.toUpperCase()}): ${score}`);
-                    location.reload();
+
+                    // ==========================================
+                    // KIRIM SKOR KE BACKEND RAILWAY (PRODUCTION)
+                    // ==========================================
+                    fetch('https://spongebobarcadeadmin-production.up.railway.app/api/save-score', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            player_name: localStorage.getItem('playerName') || 'Bikini Bottom Player',
+                            game_name: 'Jellyfish Catch',
+                            character_used: karakter.toUpperCase(),
+                            score: score
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('Sukses terkirim ke Laravel Railway:', data.message);
+                        location.reload();
+                    })
+                    .catch(error => {
+                        console.error('Gagal ngirim skor:', error);
+                        location.reload();
+                    });
                 }
             }, 1000);
             
@@ -197,5 +225,4 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     draw();
-    console.log("Jellyfish.js aktif! Karakter dari localStorage:", localStorage.getItem('selectedCharacter'));
 });
