@@ -8,12 +8,10 @@ window.addEventListener('DOMContentLoaded', () => {
     const startGameBtn = document.getElementById('start-game-btn');
 
     // ==========================================
-    // PILIH KARAKTER DI DALAM GAME (MODAL / TOMBOL)
+    // AMBIL DATA KARAKTER DARI LOCALSTORAGE
     // ==========================================
     let karakter = localStorage.getItem('selectedCharacter') ? localStorage.getItem('selectedCharacter').toLowerCase().trim() : 'spongebob';
     
-    // Jika ingin menampilkan pilihan karakter langsung di layar start overlay:
-    // Lu bisa pastikan elemen pilihan karakter ada di HTML atau pakai default dari localStorage.
     if (charNameEl) {
         charNameEl.innerText = karakter.toUpperCase();
     }
@@ -49,6 +47,30 @@ window.addEventListener('DOMContentLoaded', () => {
     let jellyfishes = [];
     let particles = [];
 
+    // ==========================================
+    // BUAT MODAL PILIH KARAKTER OTOMATIS DI LAYAR
+    // ==========================================
+    if (!localStorage.getItem('selectedCharacter')) {
+        buatModalPilihKarakter();
+    }
+
+    function buatModalPilihKarakter() {
+        const modalDiv = document.createElement('div');
+        modalDiv.id = 'dynamic-char-modal';
+        modalDiv.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;';
+        modalDiv.innerHTML = `
+            <h2 style="color: #ffcc00; text-shadow: 2px 2px #ff6600; margin-bottom: 20px; font-family: Arial, sans-serif;">PILIH JAGOAN BIKINI BOTTOM!</h2>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; max-width: 600px;">
+                <button onclick="pilihKarakterDalamGame('spongebob')" style="padding: 15px 25px; background: #e5ff00; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">SpongeBob</button>
+                <button onclick="pilihKarakterDalamGame('patrick')" style="padding: 15px 25px; background: #ff758f; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Patrick</button>
+                <button onclick="pilihKarakterDalamGame('sandy')" style="padding: 15px 25px; background: #d4a373; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Sandy</button>
+                <button onclick="pilihKarakterDalamGame('squidward')" style="padding: 15px 25px; background: #48cae4; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Squidward</button>
+                <button onclick="pilihKarakterDalamGame('mr-krabs')" style="padding: 15px 25px; background: #e63946; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Mr. Krabs</button>
+            </div>
+        `;
+        document.body.appendChild(modalDiv);
+    }
+
     for (let i = 0; i < 8; i++) {
         spawnJellyfish();
     }
@@ -72,7 +94,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     if (startGameBtn) {
         startGameBtn.addEventListener('click', () => {
-            startOverlay.style.display = 'none';
+            if (startOverlay) startOverlay.style.display = 'none';
             gameStarted = true;
             
             const countdown = setInterval(() => {
@@ -186,6 +208,9 @@ window.addEventListener('DOMContentLoaded', () => {
             ctx.restore();
         });
 
+        // ==========================================
+        // GAMBAR KARAKTER + EFEK JARING UBUR-UBUR
+        // ==========================================
         ctx.save();
         ctx.shadowColor = '#fcbf49';
         ctx.shadowBlur = 12;
@@ -194,6 +219,13 @@ window.addEventListener('DOMContentLoaded', () => {
         ctx.arc(player.x + player.size/2, player.y + player.size/2, player.size/1.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = '#000';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Lingkaran Jaring Penangkap di Samping Karakter
+        ctx.beginPath();
+        ctx.arc(player.x + player.size + 8, player.y + player.size/2, 14, 0, Math.PI * 2);
+        ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 3;
         ctx.stroke();
 
@@ -226,3 +258,11 @@ window.addEventListener('DOMContentLoaded', () => {
 
     draw();
 });
+
+// Fungsi global buat tombol pilih karakter di dalam modal
+window.pilihKarakterDalamGame = function(karakterPilihan) {
+    localStorage.setItem('selectedCharacter', karakterPilihan);
+    const modal = document.getElementById('dynamic-char-modal');
+    if (modal) modal.remove();
+    location.reload();
+};
