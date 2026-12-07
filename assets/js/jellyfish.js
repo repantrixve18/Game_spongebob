@@ -48,6 +48,19 @@ window.addEventListener('DOMContentLoaded', () => {
     let particles = [];
 
     // ==========================================
+    // MUAT ASET GAMBAR KARAKTER (SPRITES)
+    // ==========================================
+    const characterImages = {};
+    const daftarKarakterImg = ['spongebob', 'patrick', 'sandy', 'squidward', 'mr-krabs'];
+
+    daftarKarakterImg.forEach(char => {
+        const img = new Image();
+        // Sesuaikan path folder gambar lu di sini (contoh: '../images/spongebob.png')
+        img.src = `../images/${char}.png`; 
+        characterImages[char] = img;
+    });
+
+    // ==========================================
     // BUAT MODAL PILIH KARAKTER OTOMATIS DI LAYAR
     // ==========================================
     if (!localStorage.getItem('selectedCharacter')) {
@@ -209,32 +222,40 @@ window.addEventListener('DOMContentLoaded', () => {
         });
 
         // ==========================================
-        // GAMBAR KARAKTER + EFEK JARING UBUR-UBUR
+        // GAMBAR KARAKTER (SPRITE IMAGE) + EFEK JARING
         // ==========================================
         ctx.save();
-        ctx.shadowColor = '#fcbf49';
-        ctx.shadowBlur = 12;
-        ctx.fillStyle = player.color;
-        ctx.beginPath();
-        ctx.arc(player.x + player.size/2, player.y + player.size/2, player.size/1.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#000';
-        ctx.lineWidth = 3;
-        ctx.stroke();
+        let imgKarakter = characterImages[karakter] || characterImages['spongebob'];
 
-        // Lingkaran Jaring Penangkap di Samping Karakter
-        ctx.beginPath();
-        ctx.arc(player.x + player.size + 8, player.y + player.size/2, 14, 0, Math.PI * 2);
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 3;
-        ctx.stroke();
+        if (imgKarakter && imgKarakter.complete && imgKarakter.naturalWidth !== 0) {
+            // Gambar sprite gambar karakter
+            ctx.drawImage(imgKarakter, player.x, player.y, player.size * 1.5, player.size * 1.5);
 
-        ctx.fillStyle = '#000';
-        ctx.font = 'bold 18px Fredoka';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        let initial = karakter.charAt(0).toUpperCase();
-        ctx.fillText(initial, player.x + player.size/2, player.y + player.size/2);
+            // Lingkaran Jaring Penangkap di Samping Karakter
+            ctx.beginPath();
+            ctx.arc(player.x + (player.size * 1.5) + 5, player.y + (player.size * 0.75), 14, 0, Math.PI * 2);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+        } else {
+            // Fallback jika gambar belum termuat (Lingkaran Warna + Inisial)
+            ctx.shadowColor = '#fcbf49';
+            ctx.shadowBlur = 12;
+            ctx.fillStyle = player.color;
+            ctx.beginPath();
+            ctx.arc(player.x + player.size/2, player.y + player.size/2, player.size/1.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.fillStyle = '#000';
+            ctx.font = 'bold 18px Fredoka';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            let initial = karakter.charAt(0).toUpperCase();
+            ctx.fillText(initial, player.x + player.size/2, player.y + player.size/2);
+        }
         ctx.restore();
 
         particles.forEach(p => {
@@ -259,7 +280,7 @@ window.addEventListener('DOMContentLoaded', () => {
     draw();
 });
 
-// Fungsi global buat tombol pilih karakter di dalam modal
+// Fungsi global untuk tombol pemilihan karakter di dalam modal
 window.pilihKarakterDalamGame = function(karakterPilihan) {
     localStorage.setItem('selectedCharacter', karakterPilihan);
     const modal = document.getElementById('dynamic-char-modal');
