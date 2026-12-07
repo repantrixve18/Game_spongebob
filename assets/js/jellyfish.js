@@ -265,3 +265,12 @@ window.addEventListener('DOMContentLoaded', () => {
         img.addEventListener('load', () => { if (!gameStarted) draw(); });
     });
 });
+
+window.pilihKarakterDalamGame = function (k) {
+    localStorage.setItem('selectedCharacter', k);
+    location.reload();
+};
+window.gantiKarakter = function () {
+    localStorage.removeItem('selectedCharacter');
+    location.reload();
+};

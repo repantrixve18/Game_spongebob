@@ -29,3 +29,14 @@
                 <button onclick="pilihKarakterDalamGame('sandy')" style="padding: 15px 25px; background: #d4a373; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Sandy</button>
                 <button onclick="pilihKarakterDalamGame('squidward')" style="padding: 15px 25px; background: #48cae4; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Squidward</button>
                 <button onclick="pilihKarakterDalamGame('mr-krabs')" style="padding: 15px 25px; background: #e63946; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Mr. Krabs</button>
+
+<script>
+    function pilihKarakterDalamGame(k) {
+        localStorage.setItem('selectedCharacter', k);
+        location.reload();
+    }
+    function gantiKarakter() {
+        localStorage.removeItem('selectedCharacter');
+        location.reload();
+    }
+</script>
