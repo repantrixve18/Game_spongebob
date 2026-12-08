@@ -2,88 +2,35 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Jellyfish Catch - Bikini Bottom Arcade</title>
-    <link rel="stylesheet" href="assets/css/jellyfish.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bikini Bottom Arcade</title>
+    <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
-    <div id="game-shell">
-        <!-- TOP HUD -->
-        <header class="top-hud">
-            <button class="hud-btn-circle" id="change-char-btn" type="button" title="Ganti Karakter">🔄</button>
+    <!-- Background Video Bikini Bottom -->
+    <video class="bg-video" autoplay muted loop playsinline>
+        <source src="assets/videos/bikini-bottom.mp4" type="video/mp4">
+    </video>
+    <div class="bg-video-overlay"></div>
 
-            <div class="score-box">
-                <div class="score-label">BEST</div>
-                <div class="score-value" id="best-score">0</div>
-            </div>
+    <div class="arcade-container">
+        <h1>🍍 BIKINI BOTTOM ARCADE</h1>
+        <p class="subtitle">Pilih game yang ingin kamu mainkan atau cek papan peringkat.</p>
 
-            <div class="score-box">
-                <div class="score-label">SCORE • <span id="timer">60</span>s</div>
-                <div class="score-value" id="score">0</div>
-            </div>
+        <div class="game-card">
+            <h3>🪼 Jellyfish Catch</h3>
+            <button class="btn-main" type="button" onclick="window.location.href='games/jellyfish.html'">MAIN JELLYFISH CATCH</button>
+        </div>
 
-            <button class="action-pill-btn btn-sound" id="sound-toggle-btn" type="button" title="Suara">🔊</button>
-            <a class="action-pill-btn btn-leaderboard-top" href="games/leaderboard.html" title="Leaderboard">🏆</a>
-            <button class="action-pill-btn btn-restart" id="quick-restart-btn" type="button" title="Ulang">↻</button>
-        </header>
+        <div class="game-card">
+            <h3>🦠 Plankton Escape</h3>
+            <button class="btn-main" type="button" onclick="window.location.href='games/plankton.html'">MAIN PLANKTON ESCAPE</button>
+        </div>
 
-        <!-- ARENA -->
-        <main class="arena-wrapper">
-            <canvas id="jellyCanvas"></canvas>
-
-            <!-- START OVERLAY -->
-            <div class="overlay-box" id="start-overlay">
-                <h1 class="overlay-title">JELLYFISH CATCH</h1>
-                <p class="overlay-desc">
-                    Pilih jagoanmu, gerakkan pakai panah/D-Pad &amp; tekan <b>SWING!</b> (atau <b>Spasi</b>) untuk menangkap ubur-ubur.
-                </p>
-
-                <div class="char-grid" id="char-selector">
-                    <button class="char-chip active" type="button" data-char="spongebob">SpongeBob</button>
-                    <button class="char-chip" type="button" data-char="patrick">Patrick</button>
-                    <button class="char-chip" type="button" data-char="sandy">Sandy</button>
-                    <button class="char-chip" type="button" data-char="squidward">Squidward</button>
-                    <button class="char-chip" type="button" data-char="mr-krabs">Mr. Krabs</button>
-                </div>
-
-                <button class="btn-primary-game" id="start-game-btn" type="button">MULAI MAIN!</button>
-            </div>
-
-            <!-- GAME OVER & LEADERBOARD SUBMIT OVERLAY -->
-            <div class="overlay-box hidden" id="gameover-overlay">
-                <div class="gameover-card">
-                    <h2 class="overlay-title" style="font-size: 24px;">WAKTU HABIS!</h2>
-                    <p class="overlay-desc" style="margin-bottom: 12px;">
-                        Jagoan: <b id="final-char">SPONGEBOB</b> • Skor Akhir: <b id="final-score">0</b>
-                    </p>
-
-                    <input type="text" id="player-name-input" class="player-input" maxlength="20" placeholder="Masukkan namamu untuk Leaderboard...">
-                    <button class="btn-primary-game" id="submit-score-btn" type="button" style="width: 100%; padding: 12px; font-size: 15px;">
-                        SIMPAN KE LEADERBOARD
-                    </button>
-                    <div id="submit-status" style="font-size: 12px; margin-top: 8px; color: #fde047;"></div>
-
-                    <div class="btn-row">
-                        <button class="btn-secondary-game" id="play-again-btn" type="button">Main Lagi</button>
-                        <a class="btn-secondary-game" style="background: #eab308; color: #0f172a;" href="games/leaderboard.html">Lihat Leaderboard</a>
-                    </div>
-                </div>
-            </div>
-        </main>
-
-        <!-- BOTTOM CONTROLS -->
-        <footer class="bottom-controls">
-            <div class="dpad">
-                <button class="dpad-btn dpad-up" type="button" data-dir="up">▲</button>
-                <button class="dpad-btn dpad-left" type="button" data-dir="left">◀</button>
-                <button class="dpad-btn dpad-down" type="button" data-dir="down">▼</button>
-                <button class="dpad-btn dpad-right" type="button" data-dir="right">▶</button>
-            </div>
-
-            <button class="btn-swing" id="swing-btn" type="button">🕸️ SWING!</button>
-        </footer>
+        <div class="game-card">
+            <h3>🏆 Leaderboard</h3>
+            <button class="btn-main" type="button" onclick="window.location.href='games/leaderboard.html'">LIHAT LEADERBOARD</button>
+        </div>
     </div>
-
-    <script src="assets/js/jellyfish.js"></script>
 </body>
 </html>

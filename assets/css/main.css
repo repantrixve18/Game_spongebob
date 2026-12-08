@@ -1,57 +1,71 @@
-body {
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap');
+
+* {
+    box-sizing: border-box;
     margin: 0;
+    padding: 0;
+    font-family: 'Fredoka', 'Arial', sans-serif;
+}
+
+body {
     min-height: 100vh;
-    /* Ganti 'img/bikini-bottom-bg.jpg' dengan path gambar latar belakang lu */
-    background-image: linear-gradient(rgba(10, 45, 75, 0.5), rgba(10, 45, 75, 0.7)), url('img/bikini-bottom-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    animation: arusLaut 16s ease-in-out infinite alternate;
-    font-family: 'Arial', sans-serif;
-    color: #fff;
+    color: #ffffff;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
 }
 
-@keyframes arusLaut {
-    0% {
-        background-position: 0% 50%;
-    }
-    100% {
-        background-position: 100% 50%;
-    }
+.bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.bg-video-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(7, 42, 61, 0.45), rgba(7, 42, 61, 0.72));
+    z-index: -1;
 }
 
 .arcade-container {
     text-align: center;
-    background: rgba(0, 0, 0, 0.65);
-    padding: 35px;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    background: rgba(8, 38, 56, 0.78);
+    backdrop-filter: blur(5px);
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
     max-width: 650px;
-    width: 90%;
+    width: 100%;
     border: 3px solid #ffcc00;
 }
 
 h1 {
     color: #ffcc00;
     text-shadow: 2px 2px #ff6600;
-    margin-bottom: 5px;
-    font-size: 28px;
+    margin-bottom: 6px;
+    font-size: 30px;
 }
 
 .subtitle {
-    color: #ddd;
-    margin-bottom: 25px;
+    color: #e0f2fe;
+    margin-bottom: 24px;
+    font-size: 15px;
 }
 
 .game-card {
     background: rgba(255, 255, 255, 0.1);
-    margin: 15px 0;
-    padding: 20px;
-    border-radius: 12px;
-    border: 2px solid rgba(255, 204, 0, 0.5);
-    transition: 0.3s;
+    margin: 14px 0;
+    padding: 18px 20px;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 204, 0, 0.45);
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .game-card:hover {
@@ -60,24 +74,25 @@ h1 {
 }
 
 .game-card h3 {
-    color: #00ffff;
-    margin-top: 0;
+    color: #22d3ee;
+    margin-bottom: 12px;
+    font-size: 19px;
 }
 
 .btn-main {
     background-color: #ffcc00;
-    color: #000;
+    color: #0f172a;
     border: none;
-    padding: 12px 25px;
+    padding: 11px 24px;
     font-size: 15px;
-    font-weight: bold;
-    border-radius: 8px;
+    font-weight: 700;
+    border-radius: 10px;
     cursor: pointer;
-    transition: 0.2s;
-    box-shadow: 0 4px 10px rgba(255, 204, 0, 0.4);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+    box-shadow: 0 4px 10px rgba(255, 204, 0, 0.35);
 }
 
 .btn-main:hover {
     background-color: #ffaa00;
-    transform: scale(1.05);
+    transform: scale(1.04);
 }
