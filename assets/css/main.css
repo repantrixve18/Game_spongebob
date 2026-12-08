@@ -30,17 +30,17 @@ body {
 .bg-video-overlay {
     position: fixed;
     inset: 0;
-    background: linear-gradient(rgba(7, 42, 61, 0.45), rgba(7, 42, 61, 0.72));
+    background: linear-gradient(rgba(7, 42, 61, 0.2), rgba(7, 42, 61, 0.42));
     z-index: -1;
 }
 
 .arcade-container {
     text-align: center;
-    background: rgba(8, 38, 56, 0.78);
-    backdrop-filter: blur(5px);
+    background: rgba(8, 38, 56, 0.34);
+    backdrop-filter: blur(3px);
     padding: 32px;
     border-radius: 18px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     max-width: 650px;
     width: 100%;
     border: 3px solid #ffcc00;
@@ -48,35 +48,38 @@ body {
 
 h1 {
     color: #ffcc00;
-    text-shadow: 2px 2px #ff6600;
+    text-shadow: 2px 2px #ff6600, 0 4px 12px rgba(0, 0, 0, 0.75);
     margin-bottom: 6px;
     font-size: 30px;
 }
 
 .subtitle {
-    color: #e0f2fe;
+    color: #ffffff;
     margin-bottom: 24px;
     font-size: 15px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
 }
 
 .game-card {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(8, 38, 56, 0.28);
     margin: 14px 0;
     padding: 18px 20px;
     border-radius: 14px;
-    border: 2px solid rgba(255, 204, 0, 0.45);
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    border: 2px solid rgba(255, 204, 0, 0.55);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .game-card:hover {
+    background: rgba(8, 38, 56, 0.48);
     border-color: #ffcc00;
     transform: translateY(-3px);
 }
 
 .game-card h3 {
-    color: #22d3ee;
+    color: #67e8f9;
     margin-bottom: 12px;
     font-size: 19px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
 }
 
 .btn-main {
@@ -89,7 +92,7 @@ h1 {
     border-radius: 10px;
     cursor: pointer;
     transition: transform 0.15s ease, background-color 0.15s ease;
-    box-shadow: 0 4px 10px rgba(255, 204, 0, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
 .btn-main:hover {
