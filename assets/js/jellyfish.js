@@ -276,8 +276,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (startGameBtn) startGameBtn.addEventListener('click', startGame);
     if (playAgainBtn) playAgainBtn.addEventListener('click', startGame);
     if (quickRestartBtn) quickRestartBtn.addEventListener('click', startGame);
-
-    if (submitScoreBtn) {
+if (submitScoreBtn) {
         submitScoreBtn.addEventListener('click', () => {
             const nama = (playerNameInput?.value || '').trim() || 'Bikini Bottom Player';
             localStorage.setItem('playerName', nama);
@@ -295,23 +294,26 @@ window.addEventListener('DOMContentLoaded', () => {
                     player_name: nama,
                     game_name: 'Jellyfish Catch',
                     character_used: karakter.toUpperCase(),
-                    score: score
+                    score: Number(score)
                 })
             })
-            .then(res => {
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                return res.json();
+            .then(async (res) => {
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(data.message || `Gagal menyimpan skor (HTTP ${res.status})`);
+                }
+                return data;
             })
-            .then(data => {
+            .then((data) => {
                 if (submitStatusEl) {
                     submitStatusEl.innerText = data.message || 'Skor berhasil disimpan ke Leaderboard!';
                 }
             })
-            .catch(err => {
-                console.error('Gagal kirim skor:', err);
+            .catch((err) => {
+                console.error('Error simpan skor:', err);
                 submitScoreBtn.disabled = false;
                 if (submitStatusEl) {
-                    submitStatusEl.innerText = 'Gagal terhubung ke server. Coba lagi ya!';
+                    submitStatusEl.innerText = err.message || 'Gagal terhubung ke server. Coba lagi ya!';
                 }
             });
         });

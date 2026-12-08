@@ -328,3 +328,28 @@ canvas {
     transform: translateY(4px);
     box-shadow: 0 2px 0 #9d174d;
 }
+
+/* DESKTOP LAYOUT */
+@media (min-width: 768px) {
+    #game-shell {
+        max-width: 1020px;
+        width: 92vw;
+        height: 92vh;
+        max-height: 820px;
+        border-radius: 18px;
+        border: 3px solid #22d3ee;
+    }
+
+    .arena-wrapper {
+        min-height: 420px;
+    }
+
+    .bottom-controls {
+        display: none;
+    }
+
+    .overlay-desc {
+        max-width: 480px;
+        font-size: 15px;
+    }
+}
