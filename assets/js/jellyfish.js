@@ -1,5 +1,6 @@
 window.addEventListener('DOMContentLoaded', () => {
     const canvas = document.getElementById('jellyCanvas');
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
     const scoreEl = document.getElementById('score');
@@ -22,42 +23,16 @@ window.addEventListener('DOMContentLoaded', () => {
 
     const API_BASE = 'https://spongebobarcadeadmin-production.up.railway.app';
 
-    const characterImages = {};
-    const daftarKarakterImg = ['spongebob', 'patrick', 'sandy', 'squidward', 'mr-krabs'];
-
-    daftarKarakterImg.forEach(char => {
-        const img = new Image();
-        img.src = `../../assets/images/${char}.png`;
-        characterImages[char] = img;
-    });
-
     const tersimpan = localStorage.getItem('selectedCharacter');
     let karakter = tersimpan ? tersimpan.toLowerCase().trim() : 'spongebob';
     let bestScore = parseInt(localStorage.getItem('jellyBestScore') || '0', 10);
     let soundEnabled = localStorage.getItem('jellySound') !== 'off';
 
-    if (bestScoreEl) bestScoreEl.innerText = bestScore;
+    if (bestScoreEl) bestScoreEl.innerText = String(bestScore);
     if (soundToggleBtn) soundToggleBtn.innerText = soundEnabled ? '🔊' : '🔇';
     if (playerNameInput && localStorage.getItem('playerName')) {
         playerNameInput.value = localStorage.getItem('playerName');
     }
-
-    function syncCharChips() {
-        charChips.forEach(chip => {
-            chip.classList.toggle('active', chip.dataset.char === karakter);
-        });
-    }
-    syncCharChips();
-
-    charChips.forEach(chip => {
-        chip.addEventListener('click', () => {
-            karakter = chip.dataset.char;
-            localStorage.setItem('selectedCharacter', karakter);
-            syncCharChips();
-            applyCharacterStats();
-            startGame();
-        });
-    });
 
     const warnaKarakter = {
         spongebob: '#fde047',
@@ -89,18 +64,21 @@ window.addEventListener('DOMContentLoaded', () => {
     }
     applyCharacterStats();
 
+    function syncCharChips() {
+        charChips.forEach(chip => {
+            chip.classList.toggle('active', chip.dataset.char === karakter);
+        });
+    }
+    syncCharChips();
+
     function resizeCanvas() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        canvas.width = Math.max(320, Math.floor(rect.width));
-        canvas.height = Math.max(360, Math.floor(rect.height));
+        const parent = canvas.parentElement;
+        const rect = parent ? parent.getBoundingClientRect() : { width: 480, height: 520 };
+        canvas.width = Math.max(320, Math.floor(rect.width || 480));
+        canvas.height = Math.max(360, Math.floor(rect.height || 520));
         player.x = Math.min(Math.max(20, player.x), canvas.width - player.size - 20);
         player.y = Math.min(Math.max(20, player.y), canvas.height - player.size - 20);
     }
-    resizeCanvas();
-    window.addEventListener('resize', () => {
-        resizeCanvas();
-        if (!gameStarted) draw();
-    });
 
     let score = 0;
     let timeLeft = 60;
@@ -157,8 +135,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
         jellyfishes.push({
             type,
-            x: Math.random() * (canvas.width - 70) + 35,
-            y: Math.random() * (canvas.height - 140) + 35,
+            x: Math.random() * Math.max(80, canvas.width - 70) + 35,
+            y: Math.random() * Math.max(80, canvas.height - 140) + 35,
             vx: (Math.random() - 0.5) * 3.2,
             vy: (Math.random() - 0.5) * 3.2,
             radius,
@@ -170,8 +148,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
     function spawnUrchin() {
         urchins.push({
-            x: Math.random() * (canvas.width - 80) + 40,
-            y: Math.random() * (canvas.height - 150) + 40,
+            x: Math.random() * Math.max(80, canvas.width - 80) + 40,
+            y: Math.random() * Math.max(80, canvas.height - 150) + 40,
             vx: (Math.random() - 0.5) * 2.2,
             vy: (Math.random() - 0.5) * 2.2,
             radius: 17,
@@ -238,6 +216,7 @@ window.addEventListener('DOMContentLoaded', () => {
     function startGame() {
         clearInterval(countdownInterval);
         cancelAnimationFrame(animFrameId);
+        resizeCanvas();
 
         score = 0;
         timeLeft = 60;
@@ -253,13 +232,13 @@ window.addEventListener('DOMContentLoaded', () => {
         player.swingTimer = 0;
 
         resetEntities();
-        startOverlay.classList.add('hidden');
-        gameoverOverlay.classList.add('hidden');
+        if (startOverlay) startOverlay.classList.add('hidden');
+        if (gameoverOverlay) gameoverOverlay.classList.add('hidden');
 
         countdownInterval = setInterval(() => {
             if (!gameStarted) return;
             timeLeft--;
-            if (timerEl) timerEl.innerText = timeLeft;
+            if (timerEl) timerEl.innerText = String(timeLeft);
             if (timeLeft <= 0) {
                 finishGame();
             }
@@ -267,6 +246,16 @@ window.addEventListener('DOMContentLoaded', () => {
 
         loop();
     }
+
+    charChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            karakter = chip.dataset.char || 'spongebob';
+            localStorage.setItem('selectedCharacter', karakter);
+            syncCharChips();
+            applyCharacterStats();
+            startGame();
+        });
+    });
 
     function finishGame() {
         clearInterval(countdownInterval);
@@ -281,7 +270,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
         if (finalCharEl) finalCharEl.innerText = karakter.toUpperCase();
         if (finalScoreEl) finalScoreEl.innerText = String(score);
-        gameoverOverlay.classList.remove('hidden');
+        if (gameoverOverlay) gameoverOverlay.classList.remove('hidden');
     }
 
     if (startGameBtn) startGameBtn.addEventListener('click', startGame);
@@ -584,33 +573,82 @@ window.addEventListener('DOMContentLoaded', () => {
         ctx.restore();
     }
 
+    function drawCharacterVector(cx, cy, size, charKey, facing) {
+        const half = size / 2;
+        const baseColor = warnaKarakter[charKey] || '#fde047';
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (facing === -1) ctx.scale(-1, 1);
+
+        ctx.fillStyle = baseColor;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        if (charKey === 'patrick') {
+            ctx.arc(0, 0, half, 0, Math.PI * 2);
+        } else {
+            ctx.roundRect(-half, -half, size, size, 12);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        if (charKey === 'sandy') {
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(0, 0, half - 4, 0, Math.PI * 2);
+            ctx.stroke();
+        } else if (charKey === 'squidward') {
+            ctx.fillStyle = '#38bdf8';
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(0, -3, 15, 8, 4);
+            ctx.fill();
+            ctx.stroke();
+        } else if (charKey === 'spongebob') {
+            ctx.fillStyle = '#fb7185';
+            ctx.beginPath();
+            ctx.arc(-8, 4, 3.5, 0, Math.PI * 2);
+            ctx.arc(12, 4, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(-1, 8, 4, 5);
+            ctx.fillRect(4, 8, 4, 5);
+        }
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(-4, -5, 5.5, 0, Math.PI * 2);
+        ctx.arc(7, -5, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = '#0f172a';
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(-2.5, -5, 2.3, 0, Math.PI * 2);
+        ctx.arc(8.5, -5, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+    }
+
     function drawPlayerAndNet() {
         const cx = player.x + player.size / 2;
         const cy = player.y + player.size / 2;
-        const img = characterImages[karakter] || characterImages['spongebob'];
 
-        ctx.save();
-        if (img && img.complete && img.naturalWidth !== 0) {
-            ctx.save();
-            ctx.translate(cx, cy);
-            if (player.facing === -1) ctx.scale(-1, 1);
-            ctx.drawImage(img, -player.size / 2, -player.size / 2, player.size, player.size);
-            ctx.restore();
-        } else {
-            ctx.fillStyle = player.color;
-            ctx.strokeStyle = '#0f172a';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.roundRect(player.x, player.y, player.size, player.size, 10);
-            ctx.fill();
-            ctx.stroke();
-        }
+        drawCharacterVector(cx, cy, player.size, karakter, player.facing);
 
         const swingAngle = player.swingTimer > 0 ? Math.sin((14 - player.swingTimer) * 0.45) * 0.85 : 0.15;
         const netX = cx + player.facing * 34;
         const netY = cy + Math.sin(swingAngle) * 14;
         const netR = player.swingTimer > 0 ? 24 : 15;
 
+        ctx.save();
         ctx.strokeStyle = '#e2e8f0';
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -625,7 +663,6 @@ window.addEventListener('DOMContentLoaded', () => {
         ctx.lineWidth = 2.5;
         ctx.strokeStyle = '#ffffff';
         ctx.stroke();
-
         ctx.restore();
     }
 
@@ -658,11 +695,12 @@ window.addEventListener('DOMContentLoaded', () => {
         animFrameId = requestAnimationFrame(loop);
     }
 
+    resizeCanvas();
+    window.addEventListener('resize', () => {
+        resizeCanvas();
+        if (!gameStarted) draw();
+    });
+
     resetEntities();
     draw();
-    Object.values(characterImages).forEach(img => {
-        img.addEventListener('load', () => {
-            if (!gameStarted) draw();
-        });
-    });
 });
