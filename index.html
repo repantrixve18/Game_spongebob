@@ -4,58 +4,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Jellyfish Catch - Bikini Bottom Arcade</title>
-    <link rel="stylesheet" href="../../assets/css/jellyfish.css">
+    <link rel="stylesheet" href="assets/css/jellyfish.css">
 </head>
 <body>
-    <!-- Tombol Kembali ke Menu Utama -->
-    <button class="btn-back-menu" onclick="window.location.href='../../index.html'">⬅ MENU UTAMA</button>
+    <div id="game-shell">
+        <!-- TOP HUD -->
+        <header class="top-hud">
+            <button class="hud-btn-circle" id="change-char-btn" type="button" title="Ganti Karakter">🔄</button>
 
-    <!-- Tombol Ganti Karakter -->
-    <button onclick="gantiKarakter()" style="position: fixed; top: 20px; right: 20px; z-index: 100; padding: 10px 18px; background: #48cae4; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">🔄 Ganti Karakter</button>
-
-    <div id="game-wrapper">
-        <div class="hud">
-            <div class="hud-pill">JAGOAN: <b id="char-name">SPONGEBOB</b></div>
-            <div class="hud-pill">SKOR: <b id="score">0</b></div>
-            <div class="hud-pill">WAKTU: <b id="timer">60</b>s</div>
-        </div>
-
-        <!-- MODAL PEMILIHAN KARAKTER -->
-        <div id="character-select-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999;">
-            <h2 style="color: #ffcc00; text-shadow: 2px 2px #ff6600; margin-bottom: 20px;">PILIH Karaktermu!</h2>
-            <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; max-width: 600px;">
-                <button onclick="pilihKarakterDalamGame('spongebob')" style="padding: 15px 25px; background: #e5ff00; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">SpongeBob</button>
-                <button onclick="pilihKarakterDalamGame('patrick')" style="padding: 15px 25px; background: #ff758f; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Patrick</button>
-                <button onclick="pilihKarakterDalamGame('sandy')" style="padding: 15px 25px; background: #d4a373; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Sandy</button>
-                <button onclick="pilihKarakterDalamGame('squidward')" style="padding: 15px 25px; background: #48cae4; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Squidward</button>
-                <button onclick="pilihKarakterDalamGame('mr-krabs')" style="padding: 15px 25px; background: #e63946; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 8px;">Mr. Krabs</button>
+            <div class="score-box">
+                <div class="score-label">BEST</div>
+                <div class="score-value" id="best-score">0</div>
             </div>
-        </div>
 
-        <div class="canvas-container">
-            <canvas id="jellyCanvas" width="900" height="520"></canvas>
-
-            <!-- Layar Start Overlay -->
-            <div id="start-overlay" class="overlay-screen">
-                <h2>JELLYFISH FIELDS</h2>
-                <p>Tangkap ubur-ubur neon sebanyak-banyaknya sebelum waktu habis!</p>
-                <button id="start-game-btn" class="btn-start">MULAI TANGKAP!</button>
+            <div class="score-box">
+                <div class="score-label">SCORE • <span id="timer">60</span>s</div>
+                <div class="score-value" id="score">0</div>
             </div>
-        </div>
+
+            <button class="action-pill-btn btn-sound" id="sound-toggle-btn" type="button" title="Suara">🔊</button>
+            <a class="action-pill-btn btn-leaderboard-top" href="games/leaderboard.html" title="Leaderboard">🏆</a>
+            <button class="action-pill-btn btn-restart" id="quick-restart-btn" type="button" title="Ulang">↻</button>
+        </header>
+
+        <!-- ARENA -->
+        <main class="arena-wrapper">
+            <canvas id="jellyCanvas"></canvas>
+
+            <!-- START OVERLAY -->
+            <div class="overlay-box" id="start-overlay">
+                <h1 class="overlay-title">JELLYFISH CATCH</h1>
+                <p class="overlay-desc">
+                    Pilih jagoanmu, gerakkan pakai panah/D-Pad &amp; tekan <b>SWING!</b> (atau <b>Spasi</b>) untuk menangkap ubur-ubur.
+                </p>
+
+                <div class="char-grid" id="char-selector">
+                    <button class="char-chip active" type="button" data-char="spongebob">SpongeBob</button>
+                    <button class="char-chip" type="button" data-char="patrick">Patrick</button>
+                    <button class="char-chip" type="button" data-char="sandy">Sandy</button>
+                    <button class="char-chip" type="button" data-char="squidward">Squidward</button>
+                    <button class="char-chip" type="button" data-char="mr-krabs">Mr. Krabs</button>
+                </div>
+
+                <button class="btn-primary-game" id="start-game-btn" type="button">MULAI MAIN!</button>
+            </div>
+
+            <!-- GAME OVER & LEADERBOARD SUBMIT OVERLAY -->
+            <div class="overlay-box hidden" id="gameover-overlay">
+                <div class="gameover-card">
+                    <h2 class="overlay-title" style="font-size: 24px;">WAKTU HABIS!</h2>
+                    <p class="overlay-desc" style="margin-bottom: 12px;">
+                        Jagoan: <b id="final-char">SPONGEBOB</b> • Skor Akhir: <b id="final-score">0</b>
+                    </p>
+
+                    <input type="text" id="player-name-input" class="player-input" maxlength="20" placeholder="Masukkan namamu untuk Leaderboard...">
+                    <button class="btn-primary-game" id="submit-score-btn" type="button" style="width: 100%; padding: 12px; font-size: 15px;">
+                        SIMPAN KE LEADERBOARD
+                    </button>
+                    <div id="submit-status" style="font-size: 12px; margin-top: 8px; color: #fde047;"></div>
+
+                    <div class="btn-row">
+                        <button class="btn-secondary-game" id="play-again-btn" type="button">Main Lagi</button>
+                        <a class="btn-secondary-game" style="background: #eab308; color: #0f172a;" href="games/leaderboard.html">Lihat Leaderboard</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- BOTTOM CONTROLS -->
+        <footer class="bottom-controls">
+            <div class="dpad">
+                <button class="dpad-btn dpad-up" type="button" data-dir="up">▲</button>
+                <button class="dpad-btn dpad-left" type="button" data-dir="left">◀</button>
+                <button class="dpad-btn dpad-down" type="button" data-dir="down">▼</button>
+                <button class="dpad-btn dpad-right" type="button" data-dir="right">▶</button>
+            </div>
+
+            <button class="btn-swing" id="swing-btn" type="button">🕸️ SWING!</button>
+        </footer>
     </div>
 
-    <!-- Fungsi tombol (di HTML supaya tidak tergantung file JS) -->
-    <script>
-        function pilihKarakterDalamGame(k) {
-            localStorage.setItem('selectedCharacter', k);
-            location.reload();
-        }
-        function gantiKarakter() {
-            localStorage.removeItem('selectedCharacter');
-            location.reload();
-        }
-    </script>
-
-    <script src="../../assets/js/jellyfish.js"></script>
+    <script src="assets/js/jellyfish.js"></script>
 </body>
 </html>
