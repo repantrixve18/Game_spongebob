@@ -55,7 +55,7 @@ window.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('selectedCharacter', karakter);
             syncCharChips();
             applyCharacterStats();
-            draw();
+            startGame();
         });
     });
 

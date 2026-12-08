@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Jellyfish Catch - Bikini Bottom Arcade</title>
-    <link rel="stylesheet" href="../../assets/css/jellyfish.css?v=3">
+    <link rel="stylesheet" href="../../assets/css/jellyfish.css?v=4">
 </head>
 <body>
     <div id="game-shell">
         <!-- TOP HUD -->
         <header class="top-hud">
-            <button class="hud-btn-circle" title="Menu Utama" onclick="window.location.href='../../index.html'">✕</button>
+            <button class="hud-btn-circle" type="button" title="Menu Utama" onclick="window.location.href='../../index.html'">✕</button>
 
             <div class="score-box">
                 <div class="score-label">BEST</div>
@@ -22,9 +22,9 @@
                 <div class="score-value" id="score">0</div>
             </div>
 
-            <button class="action-pill-btn btn-sound" id="sound-toggle-btn" title="Suara">🔊</button>
+            <button class="action-pill-btn btn-sound" id="sound-toggle-btn" type="button" title="Suara">🔊</button>
             <a class="action-pill-btn btn-leaderboard-top" href="leaderboard.html" title="Leaderboard">🏆</a>
-            <button class="action-pill-btn btn-restart" id="quick-restart-btn" title="Ulang">↻</button>
+            <button class="action-pill-btn btn-restart" id="quick-restart-btn" type="button" title="Ulang">↻</button>
         </header>
 
         <!-- ARENA -->
@@ -35,18 +35,18 @@
             <div class="overlay-box" id="start-overlay">
                 <h1 class="overlay-title">JELLYFISH CATCH</h1>
                 <p class="overlay-desc">
-                    Gerakkan jagoanmu &amp; tekan <b>SWING!</b> (atau <b>Spasi</b>) untuk menangkap ubur-ubur. Hindari bulu babi berduri!
+                    Pilih jagoanmu, gerakkan pakai panah/D-Pad &amp; tekan <b>SWING!</b> (atau <b>Spasi</b>) untuk menangkap ubur-ubur.
                 </p>
 
                 <div class="char-grid" id="char-selector">
-                    <button class="char-chip active" data-char="spongebob">SpongeBob</button>
-                    <button class="char-chip" data-char="patrick">Patrick</button>
-                    <button class="char-chip" data-char="sandy">Sandy</button>
-                    <button class="char-chip" data-char="squidward">Squidward</button>
-                    <button class="char-chip" data-char="mr-krabs">Mr. Krabs</button>
+                    <button class="char-chip active" type="button" data-char="spongebob">SpongeBob</button>
+                    <button class="char-chip" type="button" data-char="patrick">Patrick</button>
+                    <button class="char-chip" type="button" data-char="sandy">Sandy</button>
+                    <button class="char-chip" type="button" data-char="squidward">Squidward</button>
+                    <button class="char-chip" type="button" data-char="mr-krabs">Mr. Krabs</button>
                 </div>
 
-                <button class="btn-primary-game" id="start-game-btn">MULAI MAIN!</button>
+                <button class="btn-primary-game" id="start-game-btn" type="button">MULAI MAIN!</button>
             </div>
 
             <!-- GAME OVER & LEADERBOARD SUBMIT OVERLAY -->
@@ -58,13 +58,13 @@
                     </p>
 
                     <input type="text" id="player-name-input" class="player-input" maxlength="20" placeholder="Masukkan namamu untuk Leaderboard...">
-                    <button class="btn-primary-game" id="submit-score-btn" style="width: 100%; padding: 12px; font-size: 15px;">
+                    <button class="btn-primary-game" id="submit-score-btn" type="button" style="width: 100%; padding: 12px; font-size: 15px;">
                         SIMPAN KE LEADERBOARD
                     </button>
                     <div id="submit-status" style="font-size: 12px; margin-top: 8px; color: #fde047;"></div>
 
                     <div class="btn-row">
-                        <button class="btn-secondary-game" id="play-again-btn">Main Lagi</button>
+                        <button class="btn-secondary-game" id="play-again-btn" type="button">Main Lagi</button>
                         <a class="btn-secondary-game" style="background: #eab308; color: #0f172a;" href="leaderboard.html">Lihat Leaderboard</a>
                     </div>
                 </div>
@@ -74,16 +74,16 @@
         <!-- BOTTOM CONTROLS -->
         <footer class="bottom-controls">
             <div class="dpad">
-                <button class="dpad-btn dpad-up" data-dir="up">▲</button>
-                <button class="dpad-btn dpad-left" data-dir="left">◀</button>
-                <button class="dpad-btn dpad-down" data-dir="down">▼</button>
-                <button class="dpad-btn dpad-right" data-dir="right">▶</button>
+                <button class="dpad-btn dpad-up" type="button" data-dir="up">▲</button>
+                <button class="dpad-btn dpad-left" type="button" data-dir="left">◀</button>
+                <button class="dpad-btn dpad-down" type="button" data-dir="down">▼</button>
+                <button class="dpad-btn dpad-right" type="button" data-dir="right">▶</button>
             </div>
 
-            <button class="btn-swing" id="swing-btn">🕸️ SWING!</button>
+            <button class="btn-swing" id="swing-btn" type="button">🕸️ SWING!</button>
         </footer>
     </div>
 
-    <script src="../../assets/js/jellyfish.js?v=3"></script>
+    <script src="../../assets/js/jellyfish.js?v=4"></script>
 </body>
 </html>
