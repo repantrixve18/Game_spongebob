@@ -118,6 +118,107 @@
         </div>
     </div>
 
+    <script>
+    (function () {
+        const API_BASE = 'https://spongebobarcadeadmin-production.up.railway.app';
+        let lastSentSignature = '';
+        let sendTimer = null;
+
+        function parseScoreNumber(rawText) {
+            if (!rawText) return 0;
+            const cleaned = String(rawText).replace(/[^\d]/g, '');
+            return Number(cleaned) || 0;
+        }
+
+        function extractScoreFromEndScreen() {
+            const descEl = document.getElementById('end-desc');
+            const scoreDisplayEl = document.getElementById('score-display');
+            const descText = descEl ? descEl.textContent : '';
+
+            // Cari pola "Skor: 1500" atau "Skor : 1.500"
+            const match = descText.match(/skor\s*:\s*([\d.,]+)/i);
+            if (match && match[1]) {
+                return parseScoreNumber(match[1]);
+            }
+
+            if (scoreDisplayEl) {
+                return parseScoreNumber(scoreDisplayEl.textContent);
+            }
+
+            return 0;
+        }
+
+        async function sendPlanktonScore() {
+            const endScreen = document.getElementById('end-screen');
+            const titleEl = document.getElementById('end-title');
+            const descEl = document.getElementById('end-desc');
+
+            if (!endScreen || endScreen.classList.contains('hidden')) return;
+
+            const score = extractScoreFromEndScreen();
+            const titleText = titleEl ? titleEl.textContent.trim() : '';
+            const descText = descEl ? descEl.textContent.trim() : '';
+            const signature = `${titleText}|${descText}|${score}`;
+
+            // Cegah kirim ganda untuk hasil layar akhir yang sama
+            if (signature === lastSentSignature) return;
+            lastSentSignature = signature;
+
+            const playerName =
+                localStorage.getItem('player_name') ||
+                localStorage.getItem('playerName') ||
+                'Guest';
+
+            try {
+                const res = await fetch(`${API_BASE}/api/save-score`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        player_name: playerName,
+                        game_name: 'Plankton Escape',
+                        character_used: 'Plankton',
+                        score: score
+                    })
+                });
+
+                const data = await res.json();
+                console.log('Plankton save-score:', res.status, data);
+            } catch (err) {
+                console.error('Gagal kirim skor Plankton:', err);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const endScreen = document.getElementById('end-screen');
+            if (!endScreen) return;
+
+            const observer = new MutationObserver(() => {
+                clearTimeout(sendTimer);
+                sendTimer = setTimeout(sendPlanktonScore, 0);
+            });
+
+            observer.observe(endScreen, {
+                attributes: true,
+                attributeFilter: ['class']
+            });
+
+            // Reset signature saat mulai ulang atau pilih level lagi
+            const restartBtn = document.getElementById('restart-btn');
+            const startBtn = document.getElementById('start-btn');
+            [restartBtn, startBtn].forEach(btn => {
+                if (btn) {
+                    btn.addEventListener('click', () => {
+                        clearTimeout(sendTimer);
+                        lastSentSignature = '';
+                    });
+                }
+            });
+        });
+    })();
+    </script>
     <script src="../../assets/js/script.js"></script>
 </body>
 </html>
