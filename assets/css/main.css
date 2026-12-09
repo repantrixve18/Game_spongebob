@@ -30,72 +30,79 @@ body {
 .bg-video-overlay {
     position: fixed;
     inset: 0;
-    background: linear-gradient(rgba(7, 42, 61, 0.2), rgba(7, 42, 61, 0.42));
+    background: linear-gradient(rgba(7, 42, 61, 0.25), rgba(7, 42, 61, 0.48));
     z-index: -1;
 }
 
 .arcade-container {
     text-align: center;
-    background: rgba(8, 38, 56, 0.34);
-    backdrop-filter: blur(3px);
+    background: rgba(8, 38, 56, 0.28);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     padding: 32px;
     border-radius: 18px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     max-width: 650px;
     width: 100%;
-    border: 3px solid #ffcc00;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
 }
 
 h1 {
-    color: #ffcc00;
-    text-shadow: 2px 2px #ff6600, 0 4px 12px rgba(0, 0, 0, 0.75);
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65), 0 0 18px rgba(103, 232, 249, 0.25);
     margin-bottom: 6px;
     font-size: 30px;
 }
 
 .subtitle {
-    color: #ffffff;
+    color: rgba(255, 255, 255, 0.85);
     margin-bottom: 24px;
     font-size: 15px;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
 }
 
 .game-card {
-    background: rgba(8, 38, 56, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     margin: 14px 0;
     padding: 18px 20px;
     border-radius: 14px;
-    border: 2px solid rgba(255, 204, 0, 0.55);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
     transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .game-card:hover {
-    background: rgba(8, 38, 56, 0.48);
-    border-color: #ffcc00;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.45);
     transform: translateY(-3px);
 }
 
 .game-card h3 {
-    color: #67e8f9;
+    color: #a5f3fc;
     margin-bottom: 12px;
     font-size: 19px;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
 }
 
 .btn-main {
-    background-color: #ffcc00;
-    color: #0f172a;
-    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.42);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     padding: 11px 24px;
     font-size: 15px;
     font-weight: 700;
     border-radius: 10px;
     cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .btn-main:hover {
-    background-color: #ffaa00;
+    background: rgba(255, 255, 255, 0.28);
+    border-color: rgba(255, 255, 255, 0.72);
     transform: scale(1.04);
 }
