@@ -31,7 +31,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
+    gap: 10px;
+    margin-bottom: 12px;
 }
 
 h1 {
@@ -48,6 +49,41 @@ h1 {
     font-weight: 700;
     text-decoration: none;
     font-size: 13px;
+    white-space: nowrap;
+}
+
+.btn-back:hover {
+    filter: brightness(1.08);
+}
+
+.game-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.tab-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    border: 1.5px solid rgba(34, 211, 238, 0.35);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tab-btn:hover {
+    background: rgba(34, 211, 238, 0.18);
+    transform: translateY(-1px);
+}
+
+.tab-btn.active {
+    background: rgba(34, 211, 238, 0.28);
+    border-color: #22d3ee;
+    color: #ffffff;
 }
 
 table {

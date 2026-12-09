@@ -9,8 +9,20 @@
 <body>
     <div class="board-card">
         <div class="board-header">
-            <h1>🏆 LEADERBOARD JELLYFISH</h1>
-            <a class="btn-back" href="jellyfish.html">⬅ Main Lagi</a>
+            <h1 id="board-title">🏆 LEADERBOARD JELLYFISH</h1>
+            <a class="btn-back" id="btn-back-game" href="jellyfish.html">⬅ Main Lagi</a>
+        </div>
+
+        <div class="game-tabs" role="tablist" aria-label="Pilih Game Leaderboard">
+            <button type="button" class="tab-btn active" data-game="Jellyfish Catch" data-title="🏆 LEADERBOARD JELLYFISH" data-back="jellyfish.html">
+                🪼 Jellyfish
+            </button>
+            <button type="button" class="tab-btn" data-game="Plankton Escape" data-title="🧪 LEADERBOARD PLANKTON" data-back="plankton.html">
+                🦠 Plankton
+            </button>
+            <button type="button" class="tab-btn" data-game="" data-title="🏆 LEADERBOARD SEMUA GAME" data-back="../index.html">
+                🌟 Semua
+            </button>
         </div>
 
         <table>
@@ -31,11 +43,20 @@
     <script>
     const API_BASE = 'https://spongebobarcadeadmin-production.up.railway.app';
     const tbody = document.getElementById('leaderboard-body');
+    const boardTitle = document.getElementById('board-title');
+    const btnBackGame = document.getElementById('btn-back-game');
+    const tabButtons = document.querySelectorAll('.tab-btn');
 
-    async function loadLeaderboard() {
+    let currentGame = 'Jellyfish Catch';
+
+    async function loadLeaderboard(gameName = currentGame) {
+        currentGame = gameName;
+        tbody.innerHTML = `<tr><td colspan="4" class="status-msg">Memuat peringkat...</td></tr>`;
+
+        const query = gameName ? `?game_name=${encodeURIComponent(gameName)}` : '';
         const endpoints = [
-            `${API_BASE}/api/leaderboard`,
-            `${API_BASE}/api/scores`
+            `${API_BASE}/api/leaderboard${query}`,
+            `${API_BASE}/api/scores${query}`
         ];
 
         let rows = null;
@@ -71,7 +92,7 @@
             tbody.innerHTML = `
                 <tr>
                     <td colspan="4" class="status-msg">
-                        Belum ada skor tercatat atau endpoint leaderboard belum aktif di backend.
+                        Belum ada skor tercatat untuk game ini atau endpoint leaderboard belum aktif di backend.
                     </td>
                 </tr>
             `;
@@ -110,7 +131,23 @@
         }[m]));
     }
 
-    loadLeaderboard();
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (btn.dataset.title) {
+                boardTitle.textContent = btn.dataset.title;
+            }
+            if (btn.dataset.back) {
+                btnBackGame.setAttribute('href', btn.dataset.back);
+            }
+
+            loadLeaderboard(btn.dataset.game ?? '');
+        });
+    });
+
+    loadLeaderboard(currentGame);
 </script>
 </body>
 </html>
