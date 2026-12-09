@@ -29,57 +29,88 @@
     </div>
 
     <script>
-        const API_BASE = 'https://spongebobarcadeadmin-production.up.railway.app';
-        const tbody = document.getElementById('leaderboard-body');
+    const API_BASE = 'https://spongebobarcadeadmin-production.up.railway.app';
+    const tbody = document.getElementById('leaderboard-body');
 
-        async function loadLeaderboard() {
-            const endpoints = [`${API_BASE}/api/leaderboard`, `${API_BASE}/api/scores`];
-            let rows = null;
+    async function loadLeaderboard() {
+        const endpoints = [
+            `${API_BASE}/api/leaderboard`,
+            `${API_BASE}/api/scores`
+        ];
 
-            for (const url of endpoints) {
-                try {
-                    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-                    if (!res.ok) continue;
-                    const json = await res.json();
-                    rows = Array.isArray(json) ? json : (json.data || json.leaderboard || null);
-                    if (Array.isArray(rows)) break;
-                } catch (_) {}
+        let rows = null;
+        let lastError = null;
+
+        for (const url of endpoints) {
+            try {
+                const res = await fetch(url, {
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (!res.ok) {
+                    lastError = `HTTP ${res.status} dari ${url}`;
+                    continue;
+                }
+
+                const json = await res.json();
+                const candidate = Array.isArray(json)
+                    ? json
+                    : (json.data || json.leaderboard || json.scores || null);
+
+                if (Array.isArray(candidate)) {
+                    rows = candidate;
+                    break;
+                }
+            } catch (err) {
+                lastError = err.message || 'Gagal terhubung ke server (cek CORS/URL)';
             }
-
-            if (!Array.isArray(rows) || rows.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" class="status-msg">Belum ada skor tercatat atau endpoint leaderboard belum aktif di backend.</td></tr>';
-                return;
-            }
-
-            rows.sort((a, b) => (b.score || 0) - (a.score || 0));
-            const top = rows.slice(0, 10);
-
-            tbody.innerHTML = top.map((item, idx) => {
-                const rank = idx + 1;
-                const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
-                const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
-                const name = item.player_name || item.name || 'Player';
-                const charName = item.character_used || item.character || '-';
-                const pts = item.score ?? 0;
-
-                return `
-                    <tr>
-                        <td class="${rankClass}">${medal}</td>
-                        <td class="${rankClass}">${escapeHtml(String(name))}</td>
-                        <td>${escapeHtml(String(charName))}</td>
-                        <td class="score-col">${pts}</td>
-                    </tr>
-                `;
-            }).join('');
         }
 
-        function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[m]));
+        if (!Array.isArray(rows) || rows.length === 0) {
+            console.warn('Leaderboard info:', lastError || 'Data kosong');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="status-msg">
+                        Belum ada skor tercatat atau endpoint leaderboard belum aktif di backend.
+                    </td>
+                </tr>
+            `;
+            return;
         }
 
-        loadLeaderboard();
-    </script>
+        const sorted = [...rows].sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
+        const top = sorted.slice(0, 10);
+
+        tbody.innerHTML = top.map((item, idx) => {
+            const rank = idx + 1;
+            const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
+            const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+            const name = item.player_name ?? item.player ?? item.name ?? 'Player';
+            const charName = item.character_used ?? item.character ?? item.char ?? '-';
+            const pts = Number(item.score ?? 0).toLocaleString('id-ID');
+
+            return `
+                <tr>
+                    <td class="${rankClass}">${medal}</td>
+                    <td class="${rankClass}">${escapeHtml(String(name))}</td>
+                    <td>${escapeHtml(String(charName))}</td>
+                    <td class="score-col">${pts}</td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[m]));
+    }
+
+    loadLeaderboard();
+</script>
 </body>
 </html>
