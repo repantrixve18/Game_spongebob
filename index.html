@@ -13,24 +13,58 @@
     </video>
     <div class="bg-video-overlay"></div>
 
+    <!-- Modal Input Nama Sebelum Masuk Game -->
+    <div id="name-gate-modal" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+        <div class="name-gate-card">
+            <h2 id="gate-title">MASUK BIKINI BOTTOM ARCADE</h2>
+            <p>Ketik nama kamu dulu sebelum mulai main game ya.</p>
+            <input id="gate-name-input" type="text" maxlength="20" placeholder="Contoh: Budi" autocomplete="off">
+            <div id="gate-name-error" class="name-gate-error">Nama minimal 1 huruf/angka dulu ya.</div>
+            <button id="gate-submit-btn" class="btn-main btn-full" type="button">MULAI MAIN</button>
+        </div>
+    </div>
+
     <div class="arcade-container">
         <h1>BIKINI BOTTOM ARCADE</h1>
         <p class="subtitle">Pilih game yang ingin kamu mainkan atau cek papan peringkat.</p>
 
+        <div class="player-session-bar">
+            <span>Pemain: <strong id="current-player-name">-</strong></span>
+            <button id="btn-change-name" class="btn-ganti-nama" type="button">Ganti Nama</button>
+        </div>
+
         <div class="game-card">
             <h3>Jellyfish Catch</h3>
-            <button class="btn-main" type="button" onclick="window.location.href='games/jellyfish.html'">MAIN JELLYFISH CATCH</button>
+            <button class="btn-main" type="button" onclick="playGame('games/jellyfish.html')">MAIN JELLYFISH CATCH</button>
         </div>
 
         <div class="game-card">
             <h3>Plankton Escape</h3>
-            <button class="btn-main" type="button" onclick="window.location.href='games/plankton.html'">MAIN PLANKTON ESCAPE</button>
+            <button class="btn-main" type="button" onclick="playGame('games/plankton.html')">MAIN PLANKTON ESCAPE</button>
         </div>
 
         <div class="game-card">
             <h3>Leaderboard</h3>
-            <button class="btn-main" type="button" onclick="window.location.href='games/leaderboard.html'">LIHAT LEADERBOARD</button>
+            <button class="btn-main" type="button" onclick="playGame('games/leaderboard.html')">LIHAT LEADERBOARD</button>
+        </div>
+
+        <div class="game-card">
+            <h3>Kuis Bikini Bottom</h3>
+            <button class="btn-main" type="button" onclick="bukaKuis()">MULAI KUIS</button>
         </div>
     </div>
+
+    <!-- Modal Kuis -->
+    <div id="quiz-modal" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:rgba(7,42,61,0.72);backdrop-filter:blur(8px);z-index:9998;padding:20px;">
+        <div class="name-gate-card" style="max-width:460px;">
+            <h2>KUIS BIKINI BOTTOM</h2>
+            <p id="quiz-question" style="font-size:16px;font-weight:700;"></p>
+            <div id="quiz-options" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;"></div>
+            <p id="quiz-score-text" style="font-weight:700;color:#a5f3fc;margin-bottom:14px;"></p>
+            <button class="btn-main" type="button" onclick="tutupKuis()">TUTUP KUIS</button>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
 </body>
 </html>

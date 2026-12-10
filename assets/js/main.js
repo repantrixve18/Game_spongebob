@@ -1,7 +1,65 @@
+// Helper nama pemain (sinkron dengan player_name & playerName)
+function getSavedPlayerName() {
+    return (localStorage.getItem('player_name') || localStorage.getItem('playerName') || '').trim();
+}
+
+function setSavedPlayerName(rawName) {
+    const clean = (rawName || '').trim().slice(0, 20);
+    if (!clean) return '';
+    localStorage.setItem('player_name', clean);
+    localStorage.setItem('playerName', clean);
+    const label = document.getElementById('current-player-name');
+    if (label) label.textContent = clean;
+    return clean;
+}
+
+let pendingGameUrl = null;
+
+function openNameGate(targetUrl = null, prefill = '') {
+    pendingGameUrl = targetUrl;
+    const modal = document.getElementById('name-gate-modal');
+    const input = document.getElementById('gate-name-input');
+    const errorEl = document.getElementById('gate-name-error');
+
+    if (!modal || !input) {
+        if (targetUrl) window.location.href = targetUrl;
+        return;
+    }
+
+    if (errorEl) errorEl.style.display = 'none';
+    input.value = prefill;
+    modal.style.display = 'flex';
+    setTimeout(() => input.focus(), 40);
+}
+
+function closeNameGate() {
+    const modal = document.getElementById('name-gate-modal');
+    if (modal) modal.style.display = 'none';
+    pendingGameUrl = null;
+}
+
+function confirmPlayerName() {
+    const input = document.getElementById('gate-name-input');
+    const errorEl = document.getElementById('gate-name-error');
+    const saved = setSavedPlayerName(input ? input.value : '');
+
+    if (!saved) {
+        if (errorEl) errorEl.style.display = 'block';
+        if (input) input.focus();
+        return;
+    }
+
+    const nextUrl = pendingGameUrl;
+    closeNameGate();
+    if (nextUrl) {
+        window.location.href = nextUrl;
+    }
+}
+
 // Jalankan saat halaman siap
 document.addEventListener('DOMContentLoaded', () => {
     const savedChar = localStorage.getItem('selectedCharacter') || 'spongebob';
-    
+
     // Highlight kartu karakter yang aktif sesuai penyimpanan
     document.querySelectorAll('.char-card').forEach(card => {
         card.classList.remove('active');
@@ -9,6 +67,39 @@ document.addEventListener('DOMContentLoaded', () => {
             card.classList.add('active');
         }
     });
+
+    // Inisialisasi label & modal nama pemain
+    const existingName = getSavedPlayerName();
+    const label = document.getElementById('current-player-name');
+    if (existingName) {
+        if (label) label.textContent = existingName;
+    } else {
+        if (label) label.textContent = 'Belum diisi';
+        openNameGate(null, '');
+    }
+
+    const submitBtn = document.getElementById('gate-submit-btn');
+    const gateInput = document.getElementById('gate-name-input');
+    const changeNameBtn = document.getElementById('btn-change-name');
+
+    if (submitBtn) {
+        submitBtn.addEventListener('click', confirmPlayerName);
+    }
+
+    if (gateInput) {
+        gateInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                confirmPlayerName();
+            }
+        });
+    }
+
+    if (changeNameBtn) {
+        changeNameBtn.addEventListener('click', () => {
+            openNameGate(null, getSavedPlayerName());
+        });
+    }
 });
 
 // Fungsi untuk memilih karakter saat kartu diklik
@@ -17,19 +108,24 @@ function selectCharacter(charName, element) {
     document.querySelectorAll('.char-card').forEach(card => {
         card.classList.remove('active');
     });
-    
+
     // Tambahkan class 'active' ke kartu yang sedang ditekan
     if (element) {
         element.classList.add('active');
     }
-    
+
     // Simpan ke localStorage browser
     localStorage.setItem('selectedCharacter', charName);
     console.log('Karakter berhasil dipilih:', charName);
 }
 
-// Fungsi pindah halaman game
+// Fungsi pindah halaman game (cek nama dulu kecuali ke leaderboard)
 function playGame(gameUrl) {
+    const isLeaderboard = gameUrl.includes('leaderboard.html');
+    if (!isLeaderboard && !getSavedPlayerName()) {
+        openNameGate(gameUrl, '');
+        return;
+    }
     window.location.href = gameUrl;
 }
 
